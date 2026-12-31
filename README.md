@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="screenshots/splash.png" alt="Night City 24 splash — NIGHTCITY ASCII, NETWATCH incoming, Wake the fuck up, samurai" width="920">
+<img src="screenshots/splash.png" alt="Night City 24 splash — NIGHT CITY 24, NETWATCH incoming, Wake the fuck up, samurai" width="920">
 
 # Night City 24
 
@@ -8,7 +8,7 @@
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-4.0.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.1.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -65,7 +65,7 @@ flowchart LR
 
 ## Preview
 
-These screenshots show the 3.x design. Version 4 keeps the palette and labels and uses Discord’s native title bar and call controls.
+The splash preview shows version 4.1. The other screenshots show the earlier 3.x layout. Version 4 uses Discord’s native title bar and call controls.
 
 <table>
   <tr>
@@ -85,7 +85,7 @@ These screenshots show the 3.x design. Version 4 keeps the palette and labels an
     </td>
     <td>
       <img src="screenshots/splash.png" alt="Night City 24 custom splash screen" />
-      <p align="center"><sub><code>splash</code> · NIGHTCITY loader</sub></p>
+      <p align="center"><sub><code>splash</code> · NIGHT CITY 24 loader</sub></p>
     </td>
   </tr>
 </table>
@@ -110,18 +110,18 @@ The theme requests **DM Mono** from Google Fonts and **asciid** from system24 fo
 | `01` | **One file** | `nightcity24.theme.css` — install via link or drop-in. No scripts, no build step, no npm. |
 | `02` | **Standalone CSS** | Terminal panels, labels and ASCII titles with no imported stylesheets. |
 | `03` | **Night City paint** | Black chrome, yellow idle, red signal, cyan active. Yellow friend and DM names. Discord’s custom name styles can override the color. |
-| `04` | **Custom splash** | Animated **NIGHTCITY** ASCII + *WAKE THE FUCK UP, SAMURAI*. Respects reduced motion. |
+| `04` | **Custom splash** | Slanted **NIGHT CITY 24** lettering with an animated scan line. Reduced motion keeps the line still. |
 | `05` | **Terminal home** | Baked `>_` glyph on Home / DMs. No extra icon CDNs. |
 | `06` | **Locks included** | Private-channel lock recolor from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets) is already in the file. |
 | `07` | **Native layouts** | Discord handles the title bar, Quick Switcher rows, Spotify controls and fullscreen video. |
-| `08` | **Chat performance** | No moving rows on hover. Message colors come from Discord’s theme variables. |
+| `08` | **Chat performance** | A fixed cyan strip marks the current channel or DM. Red markers flag unread messages. Reactions use Discord’s color variables. |
 
 ## Compatibility
 
 | Client | Status |
 | --- | --- |
 | **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
-| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.0 |
+| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.1 |
 | BetterDiscord / others | Untested |
 
 Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
@@ -143,7 +143,7 @@ Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 
 - Hover several channels. The names and unread dots should stay in place.
 - Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
 - Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
-- With reduced motion enabled, the splash should show static, readable lettering.
+- Quit and reopen Equibop. Check for yellow NIGHT CITY lettering, a cyan 24 and a moving line. With reduced motion enabled, the line should stay still.
 
 ## Feedback
 
@@ -165,6 +165,13 @@ Bugs, palette nits, Equibop weirdness, feature asks — drop them in Discord.
 <summary><strong>Theme looks sluggish / Equibop stutters</strong></summary>
 
 Check for duplicate local and online copies. Compare the same channel with Night City enabled and disabled, leaving the same plugins running. If the slowdown only happens with Night City enabled, report the view and action that triggered it.
+
+</details>
+
+<details>
+<summary><strong>Why does startup still show system24?</strong></summary>
+
+Keep only one copy enabled. The 4.1 theme description starts with “Night City 24 • Animated terminal boot”. If you see the old description, allow a few minutes for the GitHub cache to refresh and fully quit and reopen Equibop. The theme changes Discord’s connection screen. Equibop’s own initial loading window is separate.
 
 </details>
 

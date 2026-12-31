@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.0.0
- * @description Black terminal panels, cyan controls and neon yellow labels. Standalone theme inspired by refact0r/system24.
+ * @version 4.1.0
+ * @description Night City 24 • Animated terminal boot, cyan selection and red unread markers.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -62,6 +62,15 @@
     --background-mod-subtle: #fcee0a12;
     --background-mod-normal: #fcee0a1f;
     --background-mod-strong: #fcee0a30;
+    --chat-text-muted: #86b9b6;
+    --reaction-background-default: var(--nc-panel);
+    --reaction-background-hover: var(--nc-raised);
+    --reaction-background-reacted-default: #55ead41a;
+    --reaction-background-reacted-hover: #55ead42b;
+    --reaction-border-default: var(--border-muted);
+    --reaction-border-hover: var(--nc-yellow);
+    --reaction-border-reacted-default: #39c4b6;
+    --reaction-text-reacted-default: var(--nc-cyan);
     --chat-background-default: var(--nc-panel);
     --channel-background-default: var(--nc-black);
     --custom-channel-members-bg: var(--nc-black);
@@ -152,16 +161,17 @@
     .nowPlayingColumn_zrUwGA { --nc-label: 'activity'; }
     .container_FrbQJp > .container_ybUK7Z { --nc-label: 'thread'; }
 
-    :is(.guilds_pog62O, .sidebarList_pog62O, .panels_pog62O, .subtitleContainer_z_gUBg,
+    .guilds_pog62O, .sidebarList_pog62O, .panels_pog62O, .subtitleContainer_z_gUBg,
         .chatContent_z_gUBg, .channelTextArea_z_gUBg,
         .container_86es0b, .content_z_gUBg > .membersWrap_86es0b,
         .container_zrUwGA > .container_ybUK7Z, .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA,
-        .container_FrbQJp > .container_ybUK7Z) {
+        .container_FrbQJp > .container_ybUK7Z {
         box-sizing: border-box;
         border: 1px solid var(--nc-line);
         border-radius: 0;
 
-        &:is(:hover, :focus-within) {
+        /* Check state before matching the panel list during chat updates. */
+        :is(:hover, :focus-within)& {
             border-color: var(--nc-cyan);
         }
 
@@ -243,8 +253,24 @@
     }
 
     .wrapperCommon_yOdhm_ :is(.name_yOdhm_, .icon_yOdhm_) { color: var(--nc-yellow); }
+    /* Mark the current conversation without moving rows or covering the unread dot. */
+    .modeSelected_TNyK-N .link_TNyK-N, .interactiveSelected_zln_tS {
+        background-color: #55ead416;
+        box-shadow: inset 3px 0 var(--nc-cyan);
+    }
+    .modeSelected_TNyK-N .name_TNyK-N { color: var(--nc-cyan); }
     .modeUnreadImportant_TNyK-N .name_TNyK-N { color: var(--nc-link); }
-    .unread_TNyK-N, .newMessagesBar_j9Vvzj { background-color: var(--nc-red); }
+    .unread_TNyK-N, .unreadPill_zln_tS, .newMessagesBar_j9Vvzj { background-color: var(--nc-red); }
+    .newMessagesBar_j9Vvzj { border-radius: 0; }
+    .newMessagesPill_j9Vvzj, .newMessagesClear_j9Vvzj, .jumpToPresentButton_j9Vvzj {
+        --text-default: white;
+        color: white;
+        background-color: #880425;
+        border-radius: 0;
+        box-shadow: inset 0 -2px var(--nc-link);
+
+        :is(:hover, :focus-visible)& { background-color: var(--nc-red); }
+    }
     .divider_4TfzT5 { --divider-color: var(--nc-red); }
     .divider_4TfzT5:not(.isUnread_4TfzT5) .content_4TfzT5 { color: var(--nc-cyan); }
     .isUnread_4TfzT5 .content_4TfzT5 { color: var(--nc-link); }
@@ -267,6 +293,7 @@
     & > [class*="childWrapper_"] {
         background: var(--nc-panel);
         color: var(--nc-cyan);
+        scale: none;
 
         & > svg { display: none; }
         &::before {
@@ -289,30 +316,54 @@
     overflow-wrap: anywhere;
 }
 
-/* Only replace the spinner and tip. Discord's connection errors stay visible. */
+/* Keep the status links, retry controls and Discord's fade-out outside the logo. */
 #app-mount .content_oDjP9R {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    direction: ltr;
+    font: clamp(5px, 1.8vw, 17px)/.94 Menlo, Consolas, 'Liberation Mono', monospace;
+
     & > .spinner_oDjP9R { display: none; }
-    &::before {
-        content: ' _   _ ___ ____ _   _ _____ ____ ___ _______   __\A| \\ | |_ _/ ___| | | |_   _/ ___|_ _|_   _\\ \\ / /\A|  \\| || | |  _| |_| | | || |    | |  | |  \\ V /\A| |\\  || | |_| |  _  | | || |___ | |  | |   | |\A|_| \\_|___\\____|_| |_| |_| \\____|___| |_|   |_|';
-        display: block;
-        margin-bottom: 28px;
+
+    &::before, &::after {
+        grid-row: 1;
         white-space: pre;
         text-align: left;
-        font: clamp(7px, 3vw, 16px)/1.2 monospace;
         transform: skewX(-14deg);
-        color: var(--nc-cyan);
-        animation: nc-shine 2.2s ease-in-out infinite;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        text-shadow: .1em .13em #880425;
     }
+    &::before {
+        content: '██▄  ██ ██ ▄██████ ██  ██ ██████    ▄█████ ██ ██████ ██  ██\A███▄ ██ ██ ██      ██  ██   ██      ██     ██   ██   ██  ██\A██▝█▄██ ██ ██ ▀███ ██████   ██      ██     ██   ██    ▀██▀\A██ ▝███ ██ ██   ██ ██  ██   ██      ██     ██   ██     ██\A██  ▝██ ██ ▀█████▀ ██  ██   ██      ▀█████ ██   ██     ██' / 'Night City 24';
+        grid-column: 1;
+        color: var(--nc-yellow);
+    }
+    &::after {
+        content: '▄█████▄  ██  ██\A      ██  ██  ██\A▄█████▀  ███████\A██           ██\A███████      ██' / '';
+        grid-column: 2;
+        margin-left: 3ch;
+        color: var(--nc-cyan);
+    }
+
     .text_oDjP9R {
+        grid-column: 1 / -1;
+        grid-row: 2;
         position: static;
-        font-size: 0;
+        margin-top: 1.5em;
+        padding-top: 1.6em;
+        background:
+            linear-gradient(var(--nc-cyan) 0 0) 0 0 / 18% 3px no-repeat,
+            linear-gradient(#25433f 0 0) 0 1px / 100% 1px no-repeat;
+        animation: nc-scan 1.6s ease-in-out infinite alternate;
 
         & > :is(.tipTitle_oDjP9R, .tip_oDjP9R) { display: none; }
         &::before {
             content: 'NETWATCH // INCOMING';
             display: block;
             color: var(--nc-cyan);
-            font: 12px var(--nc-font);
+            font: clamp(10px, 1.6vw, 12px) var(--nc-font);
             letter-spacing: .28em;
         }
         &::after {
@@ -320,17 +371,15 @@
             display: block;
             margin-top: 10px;
             color: var(--nc-yellow);
-            font: clamp(12px, 4vw, 18px) var(--nc-font);
+            font: clamp(12px, 3vw, 18px) var(--nc-font);
             letter-spacing: .08em;
         }
     }
 }
 
-@keyframes nc-shine {
-    0%, 100% { color: var(--nc-link); }
-    33% { color: var(--nc-yellow); }
-    66% { color: var(--nc-cyan); }
+@keyframes nc-scan {
+    to { background-position: 100% 0, 0 1px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #app-mount .content_oDjP9R::before { animation: none; }
+    #app-mount .content_oDjP9R .text_oDjP9R { animation: none; }
 }
