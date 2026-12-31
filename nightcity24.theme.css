@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.1.0
- * @description Night City 24 • Animated terminal boot, cyan selection and red unread markers.
+ * @version 4.2.0
+ * @description Night City 24 • Terminal boot, cyan controls and red unread markers.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -27,11 +27,14 @@
     --nc-raised: #141414;
     --nc-yellow: #fcee0a;
     --nc-cyan: #55ead4;
+    --nc-teal: #09645e;
+    --nc-selected: #102723;
     --nc-red: #c5003c;
     --nc-link: #ff537c;
     --nc-text: #b8c0e0;
     --nc-muted: #929bb9;
     --nc-line: #57530c;
+    --nc-stripes: repeating-linear-gradient(115deg, var(--nc-red) 0 4px, transparent 4px 7px);
     --nc-gap: 12px;
     --nc-labels: block;
 }
@@ -50,6 +53,21 @@
 
     --app-frame-background: var(--nc-black);
     --app-frame-border: var(--nc-line);
+    /* Older controls and plugins put white text over the brand color. */
+    --brand-500: #088478;
+    --brand-560: #084b46;
+    --brand-600: #063a36;
+    --background-brand: var(--nc-teal);
+    --control-brand-foreground: var(--nc-cyan);
+    --control-brand-foreground-new: var(--nc-cyan);
+    --background-primary: var(--nc-black);
+    --background-secondary: var(--nc-panel);
+    --background-secondary-alt: var(--nc-raised);
+    --background-tertiary: var(--nc-black);
+    --background-floating: var(--nc-panel);
+    --modal-background: var(--nc-panel);
+    --modal-footer-background: var(--nc-black);
+    --background-base-lower-alt: var(--nc-panel);
     --background-base-lowest: var(--nc-black);
     --background-base-lower: var(--nc-black);
     --background-base-low: var(--nc-panel);
@@ -77,6 +95,9 @@
     --card-background-default: var(--nc-panel);
     --input-background-default: var(--nc-raised);
     --input-border-default: var(--nc-line);
+    --input-border-hover: var(--nc-yellow);
+    --input-border-active: var(--nc-cyan);
+    --input-icon-default: var(--nc-cyan);
     --input-text-default: var(--nc-text);
     --input-placeholder-text-default: var(--nc-muted);
     --border-muted: #fcee0a24;
@@ -109,8 +130,17 @@
     --interactive-text-hover: var(--nc-yellow);
     --interactive-text-active: var(--nc-cyan);
     --interactive-background-hover: var(--background-mod-subtle);
-    --interactive-background-selected: var(--background-mod-normal);
+    --interactive-background-selected: var(--nc-selected);
     --interactive-background-active: var(--background-mod-strong);
+    --interactive-accent-background-hover: var(--nc-teal);
+    --interactive-accent-background-selected: var(--nc-teal);
+    --interactive-accent-background-active: #084b46;
+    --control-icon-only-icon-default: var(--nc-cyan);
+    --control-icon-only-icon-hover: var(--nc-yellow);
+    --control-icon-only-icon-active: var(--nc-cyan);
+    --control-expressive-background-default: var(--nc-teal);
+    --control-expressive-background-hover: #084b46;
+    --control-expressive-background-active: #063a36;
     --control-primary-background-default: var(--nc-yellow);
     --control-primary-background-hover: var(--nc-cyan);
     --control-primary-background-active: #39c4b6;
@@ -121,6 +151,63 @@
     --control-primary-icon-hover: var(--nc-black);
     --control-primary-icon-active: var(--nc-black);
 
+    --control-primary-border-default: transparent;
+    --control-primary-border-hover: transparent;
+    --control-primary-border-active: transparent;
+    --control-secondary-background-default: var(--nc-raised);
+    --control-secondary-background-hover: var(--nc-selected);
+    --control-secondary-background-active: #183e39;
+    --control-secondary-border-default: var(--nc-line);
+    --control-secondary-border-hover: var(--nc-cyan);
+    --control-secondary-border-active: var(--nc-cyan);
+    --control-secondary-text-default: var(--nc-text);
+    --control-secondary-text-hover: var(--nc-cyan);
+    --control-secondary-text-active: var(--nc-cyan);
+    --control-secondary-icon-default: var(--nc-cyan);
+    --control-secondary-icon-hover: var(--nc-cyan);
+    --control-secondary-icon-active: var(--nc-cyan);
+    --control-critical-primary-background-default: var(--nc-red);
+    --control-critical-primary-background-hover: #a80833;
+    --control-critical-primary-background-active: #880425;
+
+    --progressbar-indicator-background: var(--nc-cyan);
+    --progressbar-track-background: #324341;
+    --slider-indicator-background: var(--nc-cyan);
+    --slider-track-background: #324341;
+    --switch-background-default: var(--nc-raised);
+    --switch-background-hover: var(--background-mod-normal);
+    --switch-border-default: var(--nc-muted);
+    --switch-border-hover: var(--nc-yellow);
+    --switch-thumb-background-default: var(--nc-muted);
+    --switch-thumb-icon-default: var(--nc-black);
+    --switch-background-selected-default: var(--nc-teal);
+    --switch-background-selected-hover: #084b46;
+    --switch-background-active: var(--nc-selected);
+    --switch-border-selected-default: var(--nc-cyan);
+    --switch-border-selected-hover: var(--nc-cyan);
+    --switch-thumb-background-selected-default: var(--nc-cyan);
+    --switch-thumb-icon-active: var(--nc-black);
+    --checkbox-border-default: var(--nc-muted);
+    --checkbox-border-hover: var(--nc-yellow);
+    --checkbox-background-selected-default: var(--nc-cyan);
+    --checkbox-background-selected-hover: #39c4b6;
+    --checkbox-background-active: #39c4b6;
+    --checkbox-icon-active: var(--nc-black);
+    --radio-border-default: var(--nc-muted);
+    --radio-border-hover: var(--nc-yellow);
+    --radio-background-selected-default: var(--nc-cyan);
+    --radio-background-selected-hover: #39c4b6;
+    --radio-background-active: #39c4b6;
+    --radio-foreground-active: var(--nc-cyan);
+    --radio-thumb-background-active: var(--nc-black);
+    --togglebutton-background-selected: var(--nc-selected);
+    --togglebutton-background-selected-hover: #183e39;
+    --togglebutton-background-selected-active: var(--nc-teal);
+    --togglebutton-border-selected: var(--nc-cyan);
+    --togglebutton-border-active: var(--nc-cyan);
+    --togglebutton-icon-selected: var(--nc-cyan);
+    --togglebutton-icon-selected-hover: var(--nc-cyan);
+
     --mention-background: #c5003c38;
     --mention-foreground: var(--nc-link);
     --message-background-hover: #fcee0a0c;
@@ -129,6 +216,18 @@
     --message-highlight-background-default: #c5003c30;
     --message-highlight-background-hover: #c5003c47;
     --background-feedback-notification: var(--nc-red);
+    --background-feedback-info: var(--nc-teal);
+    --background-feedback-mod-info: #55ead415;
+    --text-feedback-info: var(--nc-cyan);
+    --text-feedback-critical: var(--nc-link);
+    --icon-feedback-info: var(--nc-cyan);
+    --icon-feedback-critical: var(--nc-link);
+    --badge-expressive-background: var(--nc-teal);
+    --badge-expressive-border: var(--nc-cyan);
+    --badge-expressive-text: white;
+    --badge-primary-background: var(--nc-teal);
+    --badge-primary-text: white;
+    --badge-notification-text: white;
     --badge-notification-background: var(--nc-red);
     --icon-status-online: var(--nc-cyan);
     --icon-status-idle: var(--nc-yellow);
@@ -148,18 +247,18 @@
 
 /* Frame only panel shells. Keep the native grid, scrollports and virtual rows. */
 #app-mount {
-    .guilds_pog62O { --nc-label: 'nav'; }
-    .guilds_pog62O + div .guilds_pog62O { --nc-label: 'dirs'; }
-    .sidebarList_pog62O { --nc-label: 'channels'; }
-    .panels_pog62O { --nc-label: 'user'; }
-    .subtitleContainer_z_gUBg { --nc-label: 'channel'; }
-    .chatContent_z_gUBg { --nc-label: 'chat'; }
-    .channelTextArea_z_gUBg { --nc-label: 'input'; }
-    .container_86es0b, .content_z_gUBg > .membersWrap_86es0b { --nc-label: 'members'; }
-    .container_zrUwGA > .container_ybUK7Z { --nc-label: 'friends'; }
-    .peopleColumn_zrUwGA { --nc-label: 'list'; }
-    .nowPlayingColumn_zrUwGA { --nc-label: 'activity'; }
-    .container_FrbQJp > .container_ybUK7Z { --nc-label: 'thread'; }
+    .guilds_pog62O::after { content: 'nav'; }
+    .guilds_pog62O + div .guilds_pog62O::after { content: 'dirs'; }
+    .sidebarList_pog62O::after { content: 'channels'; }
+    .panels_pog62O::after { content: 'user'; }
+    .subtitleContainer_z_gUBg::after { content: 'channel'; }
+    .chatContent_z_gUBg::after { content: 'chat'; }
+    .channelTextArea_z_gUBg::after { content: 'input'; }
+    .container_86es0b::after, .content_z_gUBg > .membersWrap_86es0b::after { content: 'members'; }
+    .container_zrUwGA > .container_ybUK7Z::after { content: 'friends'; }
+    .peopleColumn_zrUwGA::after { content: 'list'; }
+    .nowPlayingColumn_zrUwGA::after { content: 'activity'; }
+    .container_FrbQJp > .container_ybUK7Z::after { content: 'thread'; }
 
     .guilds_pog62O, .sidebarList_pog62O, .panels_pog62O, .subtitleContainer_z_gUBg,
         .chatContent_z_gUBg, .channelTextArea_z_gUBg,
@@ -174,20 +273,25 @@
         :is(:hover, :focus-within)& {
             border-color: var(--nc-cyan);
         }
+    }
 
-        &::after {
-            content: var(--nc-label);
-            display: var(--nc-labels);
-            position: absolute;
-            inset-block-start: -8px;
-            inset-inline-start: 7px;
-            z-index: 2;
-            padding-inline: 4px;
-            background: var(--nc-black);
-            color: var(--nc-yellow);
-            font: 500 12px/14px var(--nc-font);
-            pointer-events: none;
-        }
+    /* Explicit pseudo-elements avoid testing the full panel group for each chat node. */
+    .guilds_pog62O::after, .sidebarList_pog62O::after,
+    .panels_pog62O::after, .subtitleContainer_z_gUBg::after,
+    .chatContent_z_gUBg::after, .channelTextArea_z_gUBg::after,
+    .container_86es0b::after, .content_z_gUBg > .membersWrap_86es0b::after,
+    .container_zrUwGA > .container_ybUK7Z::after, .peopleColumn_zrUwGA::after,
+    .nowPlayingColumn_zrUwGA::after, .container_FrbQJp > .container_ybUK7Z::after {
+        display: var(--nc-labels);
+        position: absolute;
+        inset-block-start: -8px;
+        inset-inline-start: 7px;
+        z-index: 2;
+        padding-inline: 4px;
+        background: var(--nc-black);
+        color: var(--nc-yellow);
+        font: 500 12px/14px var(--nc-font);
+        pointer-events: none;
     }
 
     .guilds_pog62O, .sidebarList_pog62O {
@@ -206,6 +310,7 @@
     .panels_pog62O, .subtitleContainer_z_gUBg, .container_zrUwGA > .container_ybUK7Z, .container_FrbQJp > .container_ybUK7Z {
         overflow: visible;
     }
+    .addFriend_zrUwGA[aria-selected=true] { background-color: var(--nc-selected); color: var(--nc-cyan); }
     .addFriend_zrUwGA:not([aria-selected=true]) { color: var(--nc-black); }
     .sidebar_pog62O::after { display: none; }
     .sidebar_pog62O:is([data-collapsed=true], .channelListHidden_pog62O) .guilds_pog62O {
@@ -227,6 +332,10 @@
     }
     .title_z_gUBg { border: 0; }
     .chat_z_gUBg > .subtitleContainer_z_gUBg::after { z-index: 101; }
+    .subtitleContainer_z_gUBg::after, .container_zrUwGA > .container_ybUK7Z::after {
+        padding-right: 29px;
+        background: var(--nc-stripes) right 4px center / 21px 8px no-repeat var(--nc-black);
+    }
     .container_86es0b, .content_z_gUBg > .membersWrap_86es0b {
         position: relative;
         overflow: visible;
@@ -249,7 +358,6 @@
         --font-primary: 'gg sans', 'Noto Sans', sans-serif;
         --font-display: var(--font-primary);
         font-family: var(--font-primary);
-        border-radius: 0;
     }
 
     .wrapperCommon_yOdhm_ :is(.name_yOdhm_, .icon_yOdhm_) { color: var(--nc-yellow); }
@@ -284,9 +392,117 @@
         fill: var(--nc-yellow);
     }
 
+    .attachmentFilename_T14dfz, .lookLink_9OQtot.colorBrand_9OQtot, .logoutLink_QssfB5 {
+        --brand-500: var(--nc-link);
+    }
+    .introductionAction_58b0l2, .subButtonText_1nVkKR, .streamGiftingPopoutButtonText__be5Bx {
+        --brand-500: var(--nc-cyan);
+    }
+    .folderIcon_RTMSuZ { --background-brand: var(--nc-cyan); }
+    .iconBadgeStyleUnread_ybUK7Z { background-color: var(--nc-red); }
+    .barFill_p3RiOL { background-color: var(--nc-cyan); }
+    .searchBar_i16Ad0 { transition: none; }
+    .searchBar_i16Ad0:focus-within, .input_a1DYes:focus { border-color: var(--nc-cyan); }
+    .replyBar_rE8-46 { border-radius: 0; box-shadow: inset 3px 0 var(--nc-cyan); }
+    .blockquoteDivider_ku1OHH { border-radius: 0; background-color: var(--nc-teal); }
+
+    /* Thin rails keep keyboard outlines and native hit areas intact. */
+    .menu_M3qk4j, .messagesPopoutWrap_6bgemo, .contentWrapper_58b0l2,
+    .autocomplete_CAMiwx, .autocomplete_rg6La1, .quickswitcher_a1DYes, .vc-cmdpal-root {
+        border-radius: 0;
+        box-shadow: 0 0 0 1px var(--nc-teal), 0 -2px var(--nc-cyan), 0 6px 0 #0009;
+    }
+    .modal__F9ieB {
+        --background-mod-normal: var(--nc-selected);
+        --background-mod-strong: #183e39;
+        --interactive-background-active: var(--nc-selected);
+    }
+    .side_6zZYhF .themed_6zZYhF.selected_6zZYhF, .topPill_6zZYhF .themed_6zZYhF.selected_6zZYhF,
+    .colorDefault_M3qk4j.focused_M3qk4j, .navButtonActive_58b0l2, .result_hm_rAU[aria-selected=true] {
+        border-radius: 0;
+        background-color: var(--nc-selected);
+        color: var(--nc-cyan);
+        box-shadow: inset 3px 0 var(--nc-cyan);
+    }
+    .searchResultsWrap_QHVbp3 { border-inline-start: 1px solid var(--nc-teal); }
+    .tooltipPrimary_3_v8qp { border-radius: 0; box-shadow: 0 0 0 1px var(--nc-line); }
+
+    .botTagRegular_feVUtO, .botTagOP_feVUtO, .channel-badge:not([style]), .export-contacts-button {
+        background-color: var(--nc-selected);
+        color: var(--nc-cyan);
+        border-radius: 0;
+        box-shadow: inset 0 0 0 1px var(--nc-teal);
+    }
+    .channel-badge { padding: 1px 4px; }
+    .channel-badge-locked:not([style]) {
+        color: var(--nc-yellow);
+        background-color: #282604;
+        box-shadow: inset 0 0 0 1px var(--nc-line);
+    }
+    .channel-badge-nsfw:not([style]) {
+        color: white;
+        background-color: #880425;
+        box-shadow: inset 0 0 0 1px var(--nc-red);
+    }
+    .export-contacts-button:hover { background-color: var(--nc-cyan); color: var(--nc-black); }
+    .export-contacts-button:focus-visible { outline: 2px solid var(--nc-cyan); outline-offset: 2px; }
+}
+
+/* Equicord */
+#app-mount {
+    .vc-channeltabs-container { --channeltabs-red: var(--nc-red); }
+    .vc-channeltabs-tab, .vc-channeltabs-tab-inner { border-radius: 0; }
+    .vc-channeltabs-tab:not(.vc-channeltabs-tab-dragging) { transform: none; }
+    .vc-channeltabs-tab-selected {
+        border-color: var(--nc-cyan);
+        background-color: var(--nc-selected);
+    }
+    .vc-channeltabs-tab-selected .vc-channeltabs-icon,
+    .vc-channeltabs-tab-selected .vc-channeltabs-guild-acronym-icon { animation: none; }
+    .vc-channeltabs-tab-selected .vc-channeltabs-name-text { color: var(--nc-cyan); }
     .vc-channeltabs-bookmark-placeholder-text { color: var(--nc-muted); }
     .vc-channeltabs-bookmark-star { stroke: var(--nc-cyan); }
     .vc-channeltabs-bookmark-search-button, .vc-note-button { color: var(--nc-cyan); }
+
+    .vc-cmdpal-backdrop { backdrop-filter: none; background: #000b; }
+    .vc-cmdpal-root {
+        --cmdpal-bg: var(--nc-panel);
+        --cmdpal-bg-elevated: var(--nc-raised);
+        --cmdpal-footer-bg: var(--nc-black);
+        --cmdpal-text: var(--nc-text);
+        --cmdpal-text-bright: var(--nc-cyan);
+        --cmdpal-text-muted: var(--nc-muted);
+        --cmdpal-raised: var(--nc-raised);
+        --cmdpal-soft: var(--background-mod-normal);
+        --cmdpal-selection: var(--nc-selected);
+        --cmdpal-hairline: var(--nc-line);
+    }
+
+    .vc-plugins-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+    .vc-addon-card, .vc-plugin-stats, .vc-plugins-info-card {
+        border-radius: 0;
+        transition: none;
+        transform: none;
+        background-image: var(--nc-stripes);
+        background-position: top right;
+        background-size: 30px 4px;
+        background-repeat: no-repeat;
+    }
+    .vc-addon-card:is(:hover, :focus-within), .vc-plugin-stats:hover, .vc-plugins-info-card:hover {
+        box-shadow: inset 3px 0 var(--nc-cyan);
+    }
+    .vc-plugin-stats-card-divider { border-color: var(--nc-line); }
+    .vc-addon-name-author { min-width: 0; }
+    .vc-addon-title-container { height: auto; }
+    .vc-addon-title {
+        position: static;
+        font-size: .875rem;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        animation: none;
+        color: var(--nc-cyan);
+    }
 }
 
 #app-mount [data-list-item-id="guildsnav___home"] {

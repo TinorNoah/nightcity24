@@ -8,7 +8,7 @@
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-4.1.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.2.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -115,13 +115,15 @@ The theme requests **DM Mono** from Google Fonts and **asciid** from system24 fo
 | `06` | **Locks included** | Private-channel lock recolor from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets) is already in the file. |
 | `07` | **Native layouts** | Discord handles the title bar, Quick Switcher rows, Spotify controls and fullscreen video. |
 | `08` | **Chat performance** | A fixed cyan strip marks the current channel or DM. Red markers flag unread messages. Reactions use Discord’s color variables. |
+| `09` | **Controls and menus** | Cyan switches, sliders and keyboard highlights. Red slashes mark channel and Friends headers. |
+| `10` | **Equicord plugins** | Long plugin names wrap. ChannelTabs stay still on hover, custom badge colors take priority and Command Palette opens without a full-window blur. |
 
 ## Compatibility
 
 | Client | Status |
 | --- | --- |
 | **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
-| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.1 |
+| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.2 |
 | BetterDiscord / others | Untested |
 
 Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
@@ -143,6 +145,8 @@ Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 
 - Hover several channels. The names and unread dots should stay in place.
 - Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
 - Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
+- Check on and off switches in Plugins and the sliders in Voice & Video. Long plugin names should wrap without covering the switch.
+- Open the emoji picker and navigate a context menu with the keyboard. Check the selected item and focus outline.
 - Quit and reopen Equibop. Check for yellow NIGHT CITY lettering, a cyan 24 and a moving line. With reduced motion enabled, the line should stay still.
 
 ## Feedback
