@@ -1,747 +1,336 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 3.2.4
- * @description Wake the fuck up, samurai. Black chrome TUI for Equibop — cyan, yellow, and neon red. Built on refact0r/system24. Use as the only enabled theme (do not stack Midnight).
+ * @version 4.0.0
+ * @description Black terminal panels, cyan controls and neon yellow labels. Standalone theme inspired by refact0r/system24.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
- * @authorLink https://github.com/TinorNoah
-*/
+ * @authorLink https://github.com/TinorNoah/nightcity24
+ */
 
-/* import theme modules */
-@import url('https://refact0r.github.io/system24/build/system24.css');
-
-body {
-    /* font, change to '' for default discord font */
-    --font: 'DM Mono'; /* change to '' for default discord font */
-    --code-font: 'DM Mono'; /* change to '' for default discord font */
-    font-weight: 300; /* text font weight. 300 is light, 400 is normal. DOES NOT AFFECT BOLD TEXT */
-    letter-spacing: -0.05ch; /* decreases letter spacing for better readability. recommended on monospace fonts.*/
-
-    /* sizes */
-    --gap: 16px; /* spacing between panels (16px so channel/thread labels fit on Equibop) */
-    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
-    --border-thickness: 2px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
-    --border-hover-transition: 0s; /* 0s cuts channel-list hover cost from system24 */
-
-    /* animation/transition options — 0s cuts channel-list hover cost from system24 */
-    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
-    --list-item-transition: 0s;
-    --dms-icon-svg-transition: 0s;
-
-    /* top bar options */
-    --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
-    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, serverlist: move inbox button to server list, titlebar: move inbox button to channel titlebar (will hide title) */
-    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
-    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
-
-    /* window controls */
-    --custom-window-controls: off; /* off: default window controls, on: custom window controls */
-    --window-control-size: 14px; /* size of custom window controls */
-
-    /* dms button options — terminal glyph via Night City CSS (system24 vars alone are unimplemented) */
-    --custom-dms-icon: custom; /* off: default discord icon, hide: remove icon, custom: use --dms-icon-svg-url */
-    --dms-icon-svg-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h16V5H4zm2.2 3.3 1.4-1.4L11.6 12l-4 5.1-1.4-1.4L8.8 12 6.2 8.3zM12 15h6v2h-6v-2z'/%3E%3C/svg%3E"); /* terminal >_ */
-    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
-    --dms-icon-color-before: #55ead4; /* Cyberpunk cyan */
-    --dms-icon-color-after: #fcee0a; /* yellow on hover/selected */
-    --custom-dms-background: color; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
-    --dms-background-image-url: url(''); /* url of the background image */
-    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
-    --dms-background-color: #0A0A0A; /* Cyberpunk black DM button */
-
-    /* background image options */
-    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
-    --background-image-url: url(''); /* url of the background image */
-
-    /* transparency/blur options */
-    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
-    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
-    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
-    --panel-blur: off; /* off: no changes, on: blur the background of panels */
-    --blur-amount: 12px; /* amount of blur */
-    --bg-floating: var(--bg-3); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
-
-    /* other options */
-    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
-
-    /* unrounding options */
-    --unrounding: on; /* off: default, on: remove rounded corners from panels */
-
-    /* styling options */
-    --custom-spotify-bar: on; /* off: default, on: custom text-like spotify progress bar */
-    --ascii-titles: on; /* off: default, on: use ascii font for titles at the start of a channel */
-    --ascii-loader: system24; /* keep system24 loader mode; Night City art/tip overridden below */
-
-    /* panel labels */
-    --panel-labels: on; /* off: default, on: add labels to panels */
-    --label-color: #fcee0a; /* Cyberpunk yellow panel labels */
-    --label-font-weight: 500; /* font weight of labels */
+/* Optional fonts keep a late download from reflowing the message history. */
+@font-face {
+    font-family: 'DM Mono';
+    src: local('DM Mono'), url('https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2') format('woff2');
+    font-display: optional;
+}
+@font-face {
+    font-family: asciid;
+    src: local('asciid'), url('https://refact0r.github.io/system24/assets/asciid.woff') format('woff');
+    font-display: optional;
 }
 
-/* color options — Night City palette:
-   #000000 black · #c5003c / #880425 red · #fcee0a yellow · #55ead4 cyan */
 :root {
-    --colors: on; /* off: discord default colors, on: midnight custom colors */
-
-    /* text colors */
-    --text-0: var(--bg-4); /* text on colored elements */
-    --text-1: hsl(227, 68%, 95%); /* bright text on colored elements */
-    --text-2: #cad3f5; /* headings and important text */
-    --text-3: #b8c0e0; /* normal text */
-    /* muted UI text — cool grey (not yellow; yellow is reserved for names/labels) */
-    --text-4: #a5adce;
-    --text-5: #8087a2;
-
-    /* background — pure black */
-    --bg-1: #1E1E1E; /* dark buttons when clicked */
-    --bg-2: #141414; /* dark buttons */
-    --bg-3: #0A0A0A; /* spacing, secondary elements */
-    --bg-4: #000000; /* main background color */
-    /* washes: yellow for idle/unfocused chrome; red only on true highlights */
-    --hover: rgba(252, 238, 10, 0.07); /* unfocused panel / row hover */
-    --active: rgba(252, 238, 10, 0.12); /* selected but ambient */
-    --active-2: rgba(252, 238, 10, 0.20);
-    --message-hover: rgba(252, 238, 10, 0.06); /* idle message hover — not red */
-
-    /* accents: red = focused highlights/links · yellow = ambient · cyan = borders */
-    --accent-1: var(--red-2); /* links */
-    --accent-2: var(--red-2); /* mentions / jump highlights */
-    --accent-3: var(--yellow-3); /* unfocused accent chrome */
-    --accent-4: var(--yellow-4);
-    --accent-5: var(--yellow-5);
-    --accent-new: var(--red-3); /* mute/deafen */
-    --mention: linear-gradient(to right, color-mix(in hsl, var(--red-2), transparent 90%) 40%, transparent);
-    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--red-2), transparent 95%) 40%, transparent);
-
-    /* status */
-    --online: #55ead4;
-    --dnd: var(--red-3);
-    --idle: #fcee0a;
-    --streaming: var(--purple-2);
-    --offline: var(--text-4);
-
-    /* borders — yellow idle, cyan on strong hover */
-    --border-light: var(--hover);
-    --border: rgba(252, 238, 10, 0.22); /* unfocused panel outline */
-    --border-hover: var(--blue-3);
-    --button-border: hsl(230, 0%, 100%, 0.1);
-
-    /* red — #c5003c / #880425 */
-    --red-1: #e84a72;
-    --red-2: #c5003c;
-    --red-3: #c5003c;
-    --red-4: #880425;
-    --red-5: #5c0219;
-
-    /* green channel reused as cyan family (#55ead4) */
-    --green-1: #8af3e4;
-    --green-2: #55ead4;
-    --green-3: #55ead4;
-    --green-4: #2bb8a6;
-    --green-5: #1d8a7c;
-
-    /* blue / cyan — #55ead4 */
-    --blue-1: #8af3e4;
-    --blue-2: #55ead4;
-    --blue-3: #55ead4;
-    --blue-4: #2bb8a6;
-    --blue-5: #1d8a7c;
-
-    /* yellow — #fcee0a */
-    --yellow-1: #fff45a;
-    --yellow-2: #fcee0a;
-    --yellow-3: #fcee0a;
-    --yellow-4: #d6c800;
-    --yellow-5: #a89c00;
-
-    --purple-1: hsl(267deg, 83%, 85%);
-    --purple-2: hsl(267deg, 83%, 80%);
-    --purple-3: hsl(267deg, 83%, 80%);
-    --purple-4: hsl(267deg, 83%, 75%);
-    --purple-5: hsl(267deg, 83%, 70%);
+    --nc-font: 'DM Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --nc-black: #000;
+    --nc-panel: #0a0a0a;
+    --nc-raised: #141414;
+    --nc-yellow: #fcee0a;
+    --nc-cyan: #55ead4;
+    --nc-red: #c5003c;
+    --nc-link: #ff537c;
+    --nc-text: #b8c0e0;
+    --nc-muted: #929bb9;
+    --nc-line: #57530c;
+    --nc-gap: 12px;
+    --nc-labels: block;
 }
-/* ============================================================
-   Equibop patches (previously Quick CSS)
-   Safe overrides only — scrollable lists keep overflow:hidden.
-   ============================================================ */
 
-/* Equibop: no Discord window-controls in channel header.
-   system24 still reserves that space → empty gap right of search. */
+/* Discord sets its color tokens again inside dialogs and popouts. */
+:root, body, #app-mount, #app-mount :is(.theme-dark, .theme-light):not(.custom-user-profile-theme) {
+    --font-primary: var(--nc-font);
+    --font-display: var(--nc-font);
+    --font-code: var(--nc-font);
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-xxl: 0px;
+
+    --app-frame-background: var(--nc-black);
+    --app-frame-border: var(--nc-line);
+    --background-base-lowest: var(--nc-black);
+    --background-base-lower: var(--nc-black);
+    --background-base-low: var(--nc-panel);
+    --background-surface-high: var(--nc-panel);
+    --background-surface-higher: var(--nc-raised);
+    --background-surface-highest: #1e1e1e;
+    --background-accent: #262626;
+    --background-code: var(--nc-raised);
+    --background-mod-muted: #fcee0a0d;
+    --background-mod-subtle: #fcee0a12;
+    --background-mod-normal: #fcee0a1f;
+    --background-mod-strong: #fcee0a30;
+    --chat-background-default: var(--nc-panel);
+    --channel-background-default: var(--nc-black);
+    --custom-channel-members-bg: var(--nc-black);
+    --card-background-default: var(--nc-panel);
+    --input-background-default: var(--nc-raised);
+    --input-border-default: var(--nc-line);
+    --input-text-default: var(--nc-text);
+    --input-placeholder-text-default: var(--nc-muted);
+    --border-muted: #fcee0a24;
+    --border-subtle: #fcee0a38;
+    --border-normal: var(--nc-line);
+    --border-strong: #fcee0a80;
+    --border-focus: var(--nc-cyan);
+    --focus-primary: var(--nc-cyan);
+    --scrollbar-auto-track: var(--nc-black);
+    --scrollbar-auto-thumb: #396761;
+    --scrollbar-thin-thumb: #396761;
+
+    --text-default: var(--nc-text);
+    --text-strong: #e0e6ff;
+    --text-subtle: #a5adce;
+    --text-muted: var(--nc-muted);
+    --text-link: var(--nc-link);
+    --text-brand: var(--nc-cyan);
+    --channels-default: #a5adce;
+    --channel-icon: var(--nc-cyan);
+    --channel-text-area-placeholder: var(--nc-muted);
+    --icon-default: var(--nc-cyan);
+    --icon-strong: var(--nc-cyan);
+    --icon-subtle: var(--nc-cyan);
+    --icon-muted: var(--nc-muted);
+    --interactive-icon-default: var(--nc-cyan);
+    --interactive-icon-hover: var(--nc-yellow);
+    --interactive-icon-active: var(--nc-cyan);
+    --interactive-text-default: var(--nc-text);
+    --interactive-text-hover: var(--nc-yellow);
+    --interactive-text-active: var(--nc-cyan);
+    --interactive-background-hover: var(--background-mod-subtle);
+    --interactive-background-selected: var(--background-mod-normal);
+    --interactive-background-active: var(--background-mod-strong);
+    --control-primary-background-default: var(--nc-yellow);
+    --control-primary-background-hover: var(--nc-cyan);
+    --control-primary-background-active: #39c4b6;
+    --control-primary-text-default: var(--nc-black);
+    --control-primary-text-hover: var(--nc-black);
+    --control-primary-text-active: var(--nc-black);
+    --control-primary-icon-default: var(--nc-black);
+    --control-primary-icon-hover: var(--nc-black);
+    --control-primary-icon-active: var(--nc-black);
+
+    --mention-background: #c5003c38;
+    --mention-foreground: var(--nc-link);
+    --message-background-hover: #fcee0a0c;
+    --message-mentioned-background-default: #c5003c24;
+    --message-mentioned-background-hover: #c5003c38;
+    --message-highlight-background-default: #c5003c30;
+    --message-highlight-background-hover: #c5003c47;
+    --background-feedback-notification: var(--nc-red);
+    --badge-notification-background: var(--nc-red);
+    --icon-status-online: var(--nc-cyan);
+    --icon-status-idle: var(--nc-yellow);
+    --icon-status-dnd: var(--nc-red);
+}
+
 #app-mount {
-    --top-bar-right-margin: 0px !important;
-    --button-count: 0 !important;
-    --window-controls-padding: 0px !important;
-
-    /* Discord Visual Refresh surfaces → Cyberpunk black */
-    --background-primary: #000000 !important;
-    --background-secondary: #0A0A0A !important;
-    --background-secondary-alt: #0A0A0A !important;
-    --background-tertiary: #141414 !important;
-    --background-accent: #1E1E1E !important;
-    --background-floating: #0A0A0A !important;
-    --background-mod-subtle: #0A0A0A !important;
-    --background-mod-strong: #141414 !important;
-    --background-base-lowest: #000000 !important;
-    --background-base-lower: #0A0A0A !important;
-    --background-base-low: #141414 !important;
-    --bg-backdrop: #000000 !important;
-    --bg-overlay-1: #0A0A0A !important;
-    --bg-overlay-2: #141414 !important;
-
-    /* Brand / focus / text highlights → neon red; icons stay cyan below */
-    --brand-500: #c5003c !important;
-    --brand-560: #e84a72 !important;
-    --brand-600: #880425 !important;
-    --control-brand-foreground: #c5003c !important;
-    --control-brand-foreground-new: #c5003c !important;
-    --focus-primary: #c5003c !important;
-    --info-danger-foreground: #c5003c !important;
-    --status-danger: #c5003c !important;
-    --text-brand: #c5003c !important;
-
-    /* Links → neon red */
-    --text-link: #c5003c !important;
-    --text-link-low-saturation: #e84a72 !important;
-    --header-primary: #cad3f5 !important;
-
-    /* Jump-to / message flash → red highlight */
-    --background-message-highlight: rgba(197, 0, 60, 0.18) !important;
-    --background-message-highlight-hover: rgba(197, 0, 60, 0.28) !important;
-
-    /* Icons → cyan focused chrome; yellow for muted / unfocused */
-    --icon-default: #55ead4 !important;
-    --icon-primary: #55ead4 !important;
-    --icon-secondary: #55ead4 !important;
-    --icon-tertiary: #d6c800 !important;
-    --icon-muted: #8087a2 !important;
-    --icon-subtle: #55ead4 !important;
-    --interactive-normal: #55ead4 !important;
-    --interactive-hover: #fcee0a !important;
-    --interactive-active: #fcee0a !important;
-    --interactive-muted: #8087a2 !important; /* DM previews / muted labels — NOT yellow */
-    --interactive-icon-default: #55ead4 !important;
-    --interactive-icon-hover: #fcee0a !important;
-
-    /* Channel list default names stay muted grey; yellow applied only where scoped below */
-    --channels-default: #a5adce !important;
-    --text-muted: #8087a2 !important;
+    background: var(--nc-black);
+    color: var(--nc-text);
+    font-family: var(--nc-font);
 }
 
-/* Text selection highlight → neon red */
-#app-mount ::selection,
-::selection {
-    background: rgba(197, 0, 60, 0.9) !important;
-    color: #ffffff !important;
-}
-#app-mount ::-moz-selection,
-::-moz-selection {
-    background: rgba(197, 0, 60, 0.9) !important;
-    color: #ffffff !important;
+:root::selection {
+    background: var(--nc-red);
+    color: white;
 }
 
-/* ---------- Friends / DMs: yellow names only (vars do the heavy lifting) ---------- */
-#app-mount [class*='privateChannels'] [class*='nameAndDecorators'],
-#app-mount [class*='peopleListItem'] [class*='username'],
-#app-mount [class*='peopleColumn'] [class*='username'] {
-    color: #fcee0a !important;
-    -webkit-text-fill-color: #fcee0a !important;
-}
+/* Frame only panel shells. Keep the native grid, scrollports and virtual rows. */
+#app-mount {
+    .guilds_pog62O { --nc-label: 'nav'; }
+    .guilds_pog62O + div .guilds_pog62O { --nc-label: 'dirs'; }
+    .sidebarList_pog62O { --nc-label: 'channels'; }
+    .panels_pog62O { --nc-label: 'user'; }
+    .subtitleContainer_z_gUBg { --nc-label: 'channel'; }
+    .chatContent_z_gUBg { --nc-label: 'chat'; }
+    .channelTextArea_z_gUBg { --nc-label: 'input'; }
+    .container_86es0b, .content_z_gUBg > .membersWrap_86es0b { --nc-label: 'members'; }
+    .container_zrUwGA > .container_ybUK7Z { --nc-label: 'friends'; }
+    .peopleColumn_zrUwGA { --nc-label: 'list'; }
+    .nowPlayingColumn_zrUwGA { --nc-label: 'activity'; }
+    .container_FrbQJp > .container_ybUK7Z { --nc-label: 'thread'; }
 
-#app-mount [class*='privateChannels'] [class*='lastMessageTimestamp'] {
-    color: #55ead4 !important;
-}
+    :is(.guilds_pog62O, .sidebarList_pog62O, .panels_pog62O, .subtitleContainer_z_gUBg,
+        .chatContent_z_gUBg, .channelTextArea_z_gUBg,
+        .container_86es0b, .content_z_gUBg > .membersWrap_86es0b,
+        .container_zrUwGA > .container_ybUK7Z, .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA,
+        .container_FrbQJp > .container_ybUK7Z) {
+        box-sizing: border-box;
+        border: 1px solid var(--nc-line);
+        border-radius: 0;
 
-/* ---------- Home / DMs: terminal glyph (system24 custom-dms unimplemented) ---------- */
-#app-mount [data-list-item-id='guildsnav___home'] > [class*='childWrapper'] {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: var(--dms-background-color) !important;
-}
+        &:is(:hover, :focus-within) {
+            border-color: var(--nc-cyan);
+        }
 
-#app-mount [data-list-item-id='guildsnav___home'] > [class*='childWrapper'] > svg {
-    display: none !important;
-}
-
-#app-mount [data-list-item-id='guildsnav___home'] > [class*='childWrapper']::before {
-    content: '';
-    display: block;
-    width: 65%;
-    height: 65%;
-    background-color: var(--dms-icon-color-before);
-    -webkit-mask-image: var(--dms-icon-svg-url);
-    mask-image: var(--dms-icon-svg-url);
-    -webkit-mask-size: var(--dms-icon-svg-size);
-    mask-size: var(--dms-icon-svg-size);
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-}
-
-#app-mount [data-list-item-id='guildsnav___home']:hover > [class*='childWrapper']::before,
-#app-mount [data-list-item-id='guildsnav___home'][class*='selected'] > [class*='childWrapper']::before {
-    background-color: var(--dms-icon-color-after);
-}
-
-/* Message dividers (chat only — not every Discord "divider") */
-#app-mount ol[data-list-id='chat-messages'] [class*='divider'] {
-    border-color: #c5003c !important;
-    color: #c5003c !important;
-}
-
-#app-mount ol[data-list-id='chat-messages'] [class*='divider']:not([class*='isUnread']) [class*='content'] {
-    color: #55ead4 !important;
-    -webkit-text-fill-color: #55ead4 !important;
-}
-
-/* Unread / NEW bar + label → neon red highlight */
-#app-mount [class*="unreadPill"],
-#app-mount [class*="newMessagesBar"],
-#app-mount [class*="bar__"][class*="newMessages"] {
-    background-color: #c5003c !important;
-    color: #ffffff !important;
-}
-
-#app-mount [class*="divider"][class*="isUnread"],
-#app-mount [class*="unread"][class*="divider"] {
-    border-color: #c5003c !important;
-    color: #c5003c !important;
-}
-
-#app-mount [class*="divider"][class*="isUnread"] [class*="content"],
-#app-mount [class*="unread"][class*="divider"] [class*="content"] {
-    color: #c5003c !important;
-    -webkit-text-fill-color: #c5003c !important;
-}
-
-/* Jump-to / highlighted message left edge → red */
-#app-mount [class*="message"][class*="highlighted"] {
-    box-shadow: inset 2px 0 0 0 #c5003c !important;
-    border-left-color: #c5003c !important;
-}
-
-/* Explicit chat links (avoid global [class*="anchor"] — too broad) */
-#app-mount [class*="markup"] a,
-#app-mount [class*="embedTitle"] a {
-    color: #c5003c !important;
-}
-#app-mount [class*="markup"] a:hover,
-#app-mount [class*="embedTitle"] a:hover {
-    color: #e84a72 !important;
-}
-
-/* ---------- Channel / VC header ---------- */
-
-#app-mount [class*="subtitleContainer"],
-#app-mount [class*="headerBar"] {
-    --icon-default: #55ead4;
-    --icon-subtle: #55ead4;
-    --icon-muted: #8087a2;
-    --interactive-icon-default: #55ead4;
-    --interactive-icon-hover: #fcee0a;
-    --interactive-muted: #8087a2;
-    --interactive-text-default: var(--text-3);
-    --text-muted: var(--text-4);
-    overflow: visible !important;
-}
-
-/* Drop reserved right padding on toolbars / search */
-#app-mount [class*="subtitleContainer"] [class*="toolbar"],
-#app-mount [class*="headerBar"] [class*="toolbar"],
-#app-mount [class*="navBarContent"],
-#app-mount [class*="headerBarContent"] {
-    padding-right: 0 !important;
-    margin-right: 0 !important;
-}
-
-#app-mount [class*="searchFloating"] {
-    right: var(--gap, 12px) !important;
-}
-
-/* Let the channel title use leftover width */
-#app-mount [class*="subtitleContainer"] [class*="children"],
-#app-mount [class*="headerBar"] [class*="children"] {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    overflow: hidden;
-}
-
-#app-mount [class*="subtitleContainer"] [class*="title"],
-#app-mount [class*="headerBar"] [class*="title"],
-#app-mount [class*="subtitleContainer"] h1,
-#app-mount [class*="headerBar"] h1 {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 100%;
-}
-
-/* VC header forced to 46px by system24 — allow breathing room */
-#app-mount [class*="headerBar"][class*="container"] {
-    height: auto !important;
-    min-height: 48px !important;
-}
-
-#app-mount [class*="subtitleContainer"] [class*="search"] input,
-#app-mount [class*="headerBar"] [class*="search"] input,
-#app-mount [class*="subtitleContainer"] input[placeholder*="Search"],
-#app-mount [class*="headerBar"] input[placeholder*="Search"] {
-    color: var(--text-3) !important;
-    background-color: var(--bg-2) !important;
-}
-
-#app-mount [class*="subtitleContainer"] input::placeholder,
-#app-mount [class*="headerBar"] input::placeholder {
-    color: var(--text-4) !important;
-    opacity: 1 !important;
-}
-
-#app-mount [class*="trailing_"] {
-    --icon-default: #55ead4;
-    --icon-subtle: #55ead4;
-    --interactive-icon-default: #55ead4;
-    opacity: 1 !important;
-}
-
-#app-mount [class*="trailing_"] svg {
-    color: #55ead4 !important;
-    opacity: 1 !important;
-    fill: #55ead4 !important;
-}
-
-/* ---------- Panel labels ---------- */
-/* Keep labels readable without unlocking overflow on scrollers */
-#app-mount [class*="subtitleContainer"]::after,
-#app-mount [class*="callContainer"]::after,
-#app-mount [class*="sidebarList"]::after,
-#app-mount [class*="guilds_"]::after,
-#app-mount [class*="panels_"]::after,
-#app-mount [class*="messagesWrapper"]::after,
-#app-mount [class*="channelTextArea"]::after,
-#app-mount [class*="membersWrap"]::after,
-#app-mount [class*="peopleColumn"]::after,
-#app-mount [class*="nowPlayingColumn"]::after {
-    top: -11px !important;
-    line-height: 1 !important;
-    font-size: 13px !important;
-    z-index: 5 !important;
-    pointer-events: none;
-}
-
-/* Friends page: the "friends" ::after lives on the titlebar, not peopleColumn.
-   Discord clips it with overflow:hidden on that bar. */
-#app-mount [class*="container"]:has(> [class*="tabBody"]) {
-    overflow: visible !important;
-    padding-top: 14px !important;
-    box-sizing: border-box !important;
-}
-
-#app-mount [class*="container"]:has(> [class*="tabBody"]) > [class*="container"] {
-    overflow: visible !important;
-    position: relative !important;
-}
-
-#app-mount [class*="container"]:has(> [class*="tabBody"]) > [class*="container"]::after {
-    top: -12px !important;
-    line-height: 1 !important;
-    font-size: 13px !important;
-    z-index: 20 !important;
-    pointer-events: none;
-}
-
-/* Thread chrome: allow label to paint outside without breaking chat.
-   callContainer keeps overflow:hidden below so streams don't clip. */
-#app-mount [class*="chatLayerWrapper"] {
-    overflow: visible !important;
-}
-
-/* ---------- Streams / Go Live / VC: fit inside panel (lean) ---------- */
-#app-mount [class*='callContainer'] {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    padding: 8px !important;
-}
-
-#app-mount [class*='callContainer']::after {
-    top: 2px !important;
-    left: 10px !important;
-    z-index: 20 !important;
-}
-
-#app-mount [class*='wrapper'][class*='fullScreen'],
-#app-mount [class*='video'][class*='fullScreen'] {
-    margin-top: var(--gap) !important;
-    margin-left: var(--gap) !important;
-    width: calc(100% - var(--gap)) !important;
-    height: calc(100% - var(--gap)) !important;
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-}
-
-#app-mount [class*='callContainer'] video,
-#app-mount [class*='callContainer'] canvas {
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-}
-
-/* ---------- Ctrl+K Quick Switcher ---------- */
-/*
-  Scope to Discord's quickswitcher container — no body:has / universal *.
-  Never set height:auto on rows (virtualized list).
-  Force Discord UI font — DM Mono makes path/name fragments overlap.
-*/
-#app-mount [class*="quickswitcher"] {
-    --vc-qs-font: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --font-primary: var(--vc-qs-font) !important;
-    --font-display: var(--vc-qs-font) !important;
-    --font: var(--vc-qs-font) !important;
-    font-family: var(--vc-qs-font) !important;
-    letter-spacing: normal !important;
-}
-
-#app-mount [class*="quickswitcher"] input {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    font-family: var(--vc-qs-font) !important;
-}
-
-/* Result row: keep as a single horizontal flex line */
-#app-mount [class*="quickswitcher"] [role="option"],
-#app-mount [class*="quickswitcher"] [class*="option_"] {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    overflow: hidden !important;
-    font-family: var(--vc-qs-font) !important;
-}
-
-#app-mount [class*="quickswitcher"] [role="option"] > div,
-#app-mount [class*="quickswitcher"] [class*="option_"] > div {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 8px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    position: relative !important;
-    overflow: hidden !important;
-}
-
-/* Name / path block — static flow, ellipsis instead of stacked absolutes */
-#app-mount [class*="quickswitcher"] [role="option"] [class*="content"],
-#app-mount [class*="quickswitcher"] [role="option"] [class*="name"],
-#app-mount [class*="quickswitcher"] [class*="option_"] [class*="content"],
-#app-mount [class*="quickswitcher"] [class*="option_"] [class*="name"],
-#app-mount [class*="quickswitcher"] [class*="contentDefault"],
-#app-mount [class*="quickswitcher"] [class*="contentFocused"] {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    line-height: normal !important;
-}
-
-/* Guild / misc label on the right */
-#app-mount [class*="quickswitcher"] [role="option"] [class*="misc"],
-#app-mount [class*="quickswitcher"] [class*="option_"] [class*="misc"] {
-    flex: 0 1 auto !important;
-    max-width: 35% !important;
-    margin-left: auto !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    position: static !important;
-}
-
-/* ---------- ChannelTabs / Holy Notes ---------- */
-#app-mount .vc-channeltabs-bookmark-placeholder-text {
-    color: var(--text-4) !important;
-}
-
-#app-mount .vc-channeltabs-bookmark-star {
-    stroke: #55ead4 !important;
-}
-
-#app-mount .vc-channeltabs-bookmark-search-button {
-    color: #55ead4 !important;
-}
-
-#app-mount .vc-note-button,
-#app-mount .vc-note-button svg {
-    color: #55ead4 !important;
-    opacity: 1 !important;
-    fill: #55ead4 !important;
-}
-
-/* App icons: teal/cyan via #app-mount --icon-* / --interactive-* vars only */
-
-/* ---------- Channel categories only — Cyberpunk 2077 yellow ---------- */
-/*
-  Category headers use a non-<a> control with aria-expanded.
-  Channel rows are links — never color those, and do not set
-  --channels-default (that paints channel names).
-*/
-#app-mount [class*="sidebarList"] [aria-expanded]:not(a) {
-    color: #fcee0a !important;
-}
-
-#app-mount [class*="sidebarList"] [aria-expanded]:not(a) [class*="overflow"],
-#app-mount [class*="sidebarList"] [aria-expanded]:not(a) [class*="name"] {
-    color: #fcee0a !important;
-    -webkit-text-fill-color: #fcee0a !important;
-}
-
-#app-mount [class*="sidebarList"] [aria-expanded]:not(a) > svg,
-#app-mount [class*="sidebarList"] [aria-expanded]:not(a) [class*="icon"] svg {
-    color: #fcee0a !important;
-    fill: #fcee0a !important;
-}
-
-/* ---------- Unread channels → neon red names (no :has — modeUnread only) ---------- */
-#app-mount [class*="sidebarList"] [class*="modeUnread"],
-#app-mount [class*="sidebarList"] [class*="modeUnreadImportant"] {
-    --channels-default: #c5003c !important;
-    --interactive-normal: #c5003c !important;
-    color: #c5003c !important;
-}
-
-#app-mount [class*="sidebarList"] [class*="modeUnread"] [class*="name"],
-#app-mount [class*="sidebarList"] [class*="modeUnread"] [class*="overflow"],
-#app-mount [class*="sidebarList"] [class*="modeUnreadImportant"] [class*="name"],
-#app-mount [class*="sidebarList"] [class*="modeUnreadImportant"] [class*="overflow"] {
-    color: #c5003c !important;
-    -webkit-text-fill-color: #c5003c !important;
-}
-
-#app-mount [class*="sidebarList"] [class*="modeUnread"] [class*="icon"] svg,
-#app-mount [class*="sidebarList"] [class*="modeUnreadImportant"] [class*="icon"] svg {
-    color: #c5003c !important;
-    fill: #c5003c !important;
-}
-
-#app-mount [class*="sidebarList"] [class*="unread"]:not([class*="Mentions"]):not([class*="Bottom"]):not([class*="Top"]) {
-    background-color: #c5003c !important;
-}
-
-/* ---------- Private channel lock recolor (from KrstlSkll69/vc-snippets, adapted) ---------- */
-/* Use Cyberpunk yellow so private locks stay visible on black. */
-
-#app-mount [class^=icon] path[d^="M16 4h.5v"] {
-    fill: #fcee0a !important;
-}
-
-#app-mount [class^=icon] path[d^="M16.5 18H16a1"] {
-    fill: #fcee0a !important;
-}
-
-#app-mount [class^=icon] path[d^="M16 18h.5v"] {
-    fill: #fcee0a !important;
-}
-
-#app-mount [class^=searchResultChannelIcon] path[d^="M16 4h.5v-.5a2.5 2.5 0 0 1 5"] {
-    fill: #fcee0a !important;
-}
-
-#app-mount [class^=searchResultChannelIcon] path[d^="M16.5 18H16a1 1 0 0 0-1"] {
-    fill: #fcee0a !important;
-}
-
-#app-mount .vc-uvs-speaker path[d^="M16 4h.5v"] {
-    fill: #fcee0a !important;
-}
-
-
-/* ---------- Night City splash (overrides system24 ascii loader) ---------- */
-/*
-  Do NOT combine transform:skew with background-clip:text — Chromium/Electron
-  drops most glyphs to transparent (looks full black). Animate solid color instead.
-*/
-@keyframes ncAsciiShine {
-    0%,
-    100% {
-        color: #c5003c;
-        -webkit-text-fill-color: #c5003c;
-        text-shadow:
-            0 0 6px rgba(197, 0, 60, 0.85),
-            0 0 18px rgba(197, 0, 60, 0.45);
+        &::after {
+            content: var(--nc-label);
+            display: var(--nc-labels);
+            position: absolute;
+            inset-block-start: -8px;
+            inset-inline-start: 7px;
+            z-index: 2;
+            padding-inline: 4px;
+            background: var(--nc-black);
+            color: var(--nc-yellow);
+            font: 500 12px/14px var(--nc-font);
+            pointer-events: none;
+        }
     }
-    33% {
-        color: #fcee0a;
-        -webkit-text-fill-color: #fcee0a;
-        text-shadow:
-            0 0 6px rgba(252, 238, 10, 0.9),
-            0 0 18px rgba(252, 238, 10, 0.45);
+
+    .guilds_pog62O, .sidebarList_pog62O {
+        margin-block: var(--nc-gap) calc(var(--custom-app-panels-height, 0px) + 2 * var(--nc-gap));
     }
-    66% {
-        color: #55ead4;
-        -webkit-text-fill-color: #55ead4;
-        text-shadow:
-            0 0 6px rgba(85, 234, 212, 0.9),
-            0 0 18px rgba(85, 234, 212, 0.45);
+    .guilds_pog62O {
+        mask: none;
+        overflow: visible;
+    }
+    .sidebarList_pog62O {
+        position: relative;
+        overflow: visible;
+        margin-inline-start: var(--nc-gap);
+        width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width) - var(--nc-gap));
+    }
+    .panels_pog62O, .subtitleContainer_z_gUBg, .container_zrUwGA > .container_ybUK7Z, .container_FrbQJp > .container_ybUK7Z {
+        overflow: visible;
+    }
+    .addFriend_zrUwGA:not([aria-selected=true]) { color: var(--nc-black); }
+    .sidebar_pog62O::after { display: none; }
+    .sidebar_pog62O:is([data-collapsed=true], .channelListHidden_pog62O) .guilds_pog62O {
+        margin-bottom: 0;
+    }
+    .scroller_Bce46W { margin-bottom: 0; }
+    .scroller_5dqHTG { padding-top: 10px; }
+
+    .chat_z_gUBg, .container_zrUwGA, .container_FrbQJp {
+        gap: var(--nc-gap);
+        padding: var(--nc-gap);
+        box-sizing: border-box;
+        background: var(--nc-black);
+        border: 0;
+    }
+    .base_pog62O[data-fullscreen=true] .chat_z_gUBg {
+        padding: 0;
+        gap: 0;
+    }
+    .title_z_gUBg { border: 0; }
+    .chat_z_gUBg > .subtitleContainer_z_gUBg::after { z-index: 101; }
+    .container_86es0b, .content_z_gUBg > .membersWrap_86es0b {
+        position: relative;
+        overflow: visible;
+        margin-inline-start: var(--nc-gap);
+    }
+    .tabBody_zrUwGA {
+        min-height: 0;
+        gap: var(--nc-gap);
+        overflow: visible;
+        background: var(--nc-black);
+    }
+    .peopleColumn_zrUwGA, .nowPlayingColumn_zrUwGA {
+        position: relative;
+        min-width: 0;
+        overflow: visible;
+    }
+
+    /* Keep the switcher's own single- and two-line result sizing. */
+    .quickswitcher_a1DYes {
+        --font-primary: 'gg sans', 'Noto Sans', sans-serif;
+        --font-display: var(--font-primary);
+        font-family: var(--font-primary);
+        border-radius: 0;
+    }
+
+    .wrapperCommon_yOdhm_ :is(.name_yOdhm_, .icon_yOdhm_) { color: var(--nc-yellow); }
+    .modeUnreadImportant_TNyK-N .name_TNyK-N { color: var(--nc-link); }
+    .unread_TNyK-N, .newMessagesBar_j9Vvzj { background-color: var(--nc-red); }
+    .divider_4TfzT5 { --divider-color: var(--nc-red); }
+    .divider_4TfzT5:not(.isUnread_4TfzT5) .content_4TfzT5 { color: var(--nc-cyan); }
+    .isUnread_4TfzT5 .content_4TfzT5 { color: var(--nc-link); }
+    .privateChannels_u88IQl .name_TBNqol,
+    .peopleListItem_y75PxA .username_jPuNMC { color: var(--nc-yellow); }
+    .peopleListItem_y75PxA, .scrollableContainer_2x8-Qn, .itemCard_-7KzVR, .interactive_zln_tS { border-radius: 0; }
+
+    /* Private channel lock paths adapted from KrstlSkll69/vc-snippets. */
+    :is(.icon_TNyK-N, [class^="searchResultChannelIcon_"], .vc-uvs-speaker)
+        :is(path[d^="M16 4h.5v"], path[d^="M16.5 18H16a1"], path[d^="M16 18h.5v"]) {
+        fill: var(--nc-yellow);
+    }
+
+    .vc-channeltabs-bookmark-placeholder-text { color: var(--nc-muted); }
+    .vc-channeltabs-bookmark-star { stroke: var(--nc-cyan); }
+    .vc-channeltabs-bookmark-search-button, .vc-note-button { color: var(--nc-cyan); }
+}
+
+#app-mount [data-list-item-id="guildsnav___home"] {
+    & > [class*="childWrapper_"] {
+        background: var(--nc-panel);
+        color: var(--nc-cyan);
+
+        & > svg { display: none; }
+        &::before {
+            content: '';
+            width: 62%;
+            height: 62%;
+            background: currentColor;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h16V5H4zm2.2 3.3 1.4-1.4L11.6 12l-4 5.1-1.4-1.4L8.8 12 6.2 8.3zM12 15h6v2h-6v-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+    }
+    &:is(:hover, :focus-visible, [aria-selected=true], [class*="selected_"]) > [class*="childWrapper_"] {
+        color: var(--nc-yellow);
     }
 }
 
-@container body style(--ascii-loader: system24) {
-    .content_a2f514::before {
-        content: ' _   _ ___ ____ _   _ _____ ____ ___ _______   __\A| \\ | |_ _/ ___| | | |_   _/ ___|_ _|_   _\\ \\ / /\A|  \\| || | |  _| |_| | | || |    | |  | |  \\ V /\A| |\\  || | |_| |  _  | | || |___ | |  | |   | |\A|_| \\_|___\\____|_| |_| |_| \\____|___| |_|   |_|' !important;
-        display: block !important;
-        font-size: 16px !important;
-        font-family: monospace !important;
-        white-space: pre !important;
-        line-height: 1.2 !important;
-        /* Lean ASCII to the right (safe with solid color, not clip) */
-        transform: skewX(-14deg) !important;
-        transform-origin: center center !important;
-        background: none !important;
-        background-image: none !important;
-        -webkit-background-clip: border-box !important;
-        background-clip: border-box !important;
-        color: #c5003c !important;
-        -webkit-text-fill-color: #c5003c !important;
-        animation: ncAsciiShine 2.2s ease-in-out infinite !important;
-    }
+#app-mount h3[data-text-variant="heading-xxl/extrabold"] {
+    font-family: asciid, var(--nc-font);
+    font-size: clamp(24px, 3vw, 44px);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
 
-    /* Replace Discord "DID YOU KNOW" tip with Night City copy */
-    .text_a2f514 {
-        font-size: 0 !important;
-        color: transparent !important;
-        position: static !important;
-    }
-    .text_a2f514 * {
-        display: none !important;
-    }
-    .text_a2f514::before {
-        content: 'NETWATCH // INCOMING';
+/* Only replace the spinner and tip. Discord's connection errors stay visible. */
+#app-mount .content_oDjP9R {
+    & > .spinner_oDjP9R { display: none; }
+    &::before {
+        content: ' _   _ ___ ____ _   _ _____ ____ ___ _______   __\A| \\ | |_ _/ ___| | | |_   _/ ___|_ _|_   _\\ \\ / /\A|  \\| || | |  _| |_| | | || |    | |  | |  \\ V /\A| |\\  || | |_| |  _  | | || |___ | |  | |   | |\A|_| \\_|___\\____|_| |_| |_| \\____|___| |_|   |_|';
         display: block;
-        font-size: 12px;
-        font-family: var(--font, monospace);
-        letter-spacing: 0.28em;
-        color: #55ead4 !important;
-        -webkit-text-fill-color: #55ead4 !important;
-        margin-bottom: 10px;
+        margin-bottom: 28px;
+        white-space: pre;
+        text-align: left;
+        font: clamp(7px, 3vw, 16px)/1.2 monospace;
+        transform: skewX(-14deg);
+        color: var(--nc-cyan);
+        animation: nc-shine 2.2s ease-in-out infinite;
     }
-    .text_a2f514::after {
-        content: 'WAKE THE FUCK UP, SAMURAI';
-        display: block;
-        font-size: 18px;
-        font-family: var(--font, monospace);
-        letter-spacing: 0.08em;
-        color: #fcee0a !important;
-        -webkit-text-fill-color: #fcee0a !important;
-        font-weight: 500;
+    .text_oDjP9R {
+        position: static;
+        font-size: 0;
+
+        & > :is(.tipTitle_oDjP9R, .tip_oDjP9R) { display: none; }
+        &::before {
+            content: 'NETWATCH // INCOMING';
+            display: block;
+            color: var(--nc-cyan);
+            font: 12px var(--nc-font);
+            letter-spacing: .28em;
+        }
+        &::after {
+            content: 'WAKE THE FUCK UP, SAMURAI';
+            display: block;
+            margin-top: 10px;
+            color: var(--nc-yellow);
+            font: clamp(12px, 4vw, 18px) var(--nc-font);
+            letter-spacing: .08em;
+        }
     }
 }
 
+@keyframes nc-shine {
+    0%, 100% { color: var(--nc-link); }
+    33% { color: var(--nc-yellow); }
+    66% { color: var(--nc-cyan); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #app-mount .content_oDjP9R::before { animation: none; }
+}

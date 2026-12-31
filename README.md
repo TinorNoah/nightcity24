@@ -8,7 +8,7 @@
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-3.2.4-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.0.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -21,11 +21,11 @@ One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra
 </div>
 
 > [!IMPORTANT]
-> Enable **Night City 24** as the only theme. Do not also enable Midnight, system24, or Private Channel Recolor. Night City already ships system24 plus lock recolor, and stacking themes makes Equibop sluggish.
+> Enable **one copy** of Night City 24. When switching from the online theme to a local file, turn off the URL first. Version 4 includes its own panel styles and lock colors. Leave Midnight, system24 and Private Channel Recolor disabled.
 
 ## Install
 
-Settings → Themes → Online Themes / Theme Links → paste this, then enable **Night City 24** only:
+For automatic updates from `main`, paste this URL into Settings → Themes → Online Themes, then enable **Night City 24**.
 
 ```text
 https://raw.githubusercontent.com/TinorNoah/nightcity24/main/nightcity24.theme.css
@@ -47,7 +47,7 @@ flowchart LR
 <details>
 <summary><strong>Install from a local file</strong> — macOS / Windows / Linux paths</summary>
 
-1. Download [`nightcity24.theme.css`](https://raw.githubusercontent.com/TinorNoah/nightcity24/main/nightcity24.theme.css)
+1. Download [`nightcity24.theme.css`](nightcity24.theme.css) from the branch you want to use.
 2. Drop it in your themes folder:
 
 | OS | Path |
@@ -56,14 +56,16 @@ flowchart LR
 | Windows | `%APPDATA%\equibop\themes` |
 | Linux | `~/.config/equibop/themes` |
 
-3. Themes → Local → enable **Night City 24**
+3. In Themes, choose **Load missing Themes** if needed and enable the local **Night City 24**. Replace the file to update it.
 
 > [!TIP]
-> If GitHub rate-limits the raw URL (theme fails to load, 429), use the local file. Same CSS, no network.
+> If GitHub rate-limits the raw URL (theme fails to load, 429), use the local file. The local file works offline with fallback fonts.
 
 </details>
 
 ## Preview
+
+These screenshots show the 3.x design. Version 4 keeps the palette and labels and uses Discord’s native title bar and call controls.
 
 <table>
   <tr>
@@ -96,54 +98,52 @@ Night City black, neon yellow, neon red, cyan. Red stays visible but does not ea
 | --- | --- | --- |
 | [![black](https://img.shields.io/badge/black-000000?style=flat-square&labelColor=000000&color=000000)](#palette) | `#000000` | Panels, backgrounds |
 | [![yellow](https://img.shields.io/badge/yellow-fcee0a?style=flat-square&labelColor=fcee0a&color=fcee0a)](#palette) | `#fcee0a` | Categories, idle chrome, friend / DM **names** |
-| [![red](https://img.shields.io/badge/red-c5003c?style=flat-square&labelColor=c5003c&color=c5003c)](#palette) | `#c5003c` | Links, selection, mentions, unread names, jump highlights |
+| [![red](https://img.shields.io/badge/red-c5003c?style=flat-square&labelColor=c5003c&color=c5003c)](#palette) | `#c5003c` | Selection, unread indicators and message highlights. Links and unread names use a brighter red (`#ff537c`) for contrast |
 | [![cyan](https://img.shields.io/badge/cyan-55ead4?style=flat-square&labelColor=55ead4&color=55ead4)](#palette) | `#55ead4` | Icons, dates, active chrome |
 
-Font is **DM Mono**. Panel labels (`nav`, `channels`, `friends`, `user`, …) sit on the wireframe borders.
+The theme requests **DM Mono** from Google Fonts and **asciid** from system24 for channel titles. Both fonts are optional. If either is unavailable, the theme uses a local monospace font. Panel labels (`nav`, `channels`, `friends`, `user`, …) sit on the wireframe borders.
 
 ## What's Inside
 
 | | | |
 | :---: | --- | --- |
 | `01` | **One file** | `nightcity24.theme.css` — install via link or drop-in. No scripts, no build step, no npm. |
-| `02` | **system24 chassis** | `@import` of [refact0r/system24](https://github.com/refact0r/system24). TUI panels, labels, ASCII titles. |
-| `03` | **Night City paint** | Black chrome, yellow idle, red signal, cyan active. Friend / DM names stay yellow. |
-| `04` | **Custom splash** | Animated **NIGHTCITY** ASCII + *WAKE THE FUCK UP, SAMURAI* — not a flat tint. |
+| `02` | **Standalone CSS** | Terminal panels, labels and ASCII titles with no imported stylesheets. |
+| `03` | **Night City paint** | Black chrome, yellow idle, red signal, cyan active. Yellow friend and DM names. Discord’s custom name styles can override the color. |
+| `04` | **Custom splash** | Animated **NIGHTCITY** ASCII + *WAKE THE FUCK UP, SAMURAI*. Respects reduced motion. |
 | `05` | **Terminal home** | Baked `>_` glyph on Home / DMs. No extra icon CDNs. |
 | `06` | **Locks included** | Private-channel lock recolor from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets) is already in the file. |
-| `07` | **Equibop fixes** | Header gap, labels, Quick Switcher, stream / Go Live so video is not clipped. |
-| `08` | **Kept snappy** | Zeroed hover transitions, no stacked themes, no expensive overlay sheets. |
+| `07` | **Native layouts** | Discord handles the title bar, Quick Switcher rows, Spotify controls and fullscreen video. |
+| `08` | **Chat performance** | No moving rows on hover. Message colors come from Discord’s theme variables. |
 
 ## Compatibility
 
 | Client | Status |
 | --- | --- |
-| **Equibop** | Primary target (Windows + macOS) |
-| **Equicord** | Supported |
-| **Vencord** | Supported |
-| BetterDiscord / others | Untested — same CSS *may* load, not a goal |
+| **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
+| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.0 |
+| BetterDiscord / others | Untested |
 
-Do not stack Night City 24 with:
-
-| Leave off | Why |
-| --- | --- |
-| Midnight | Core layout already comes from system24 |
-| system24 / system24-cyberpunk | Night City **is** the flavor |
-| Private Channel Recolor | Already baked in; duplicate CSS = lag |
+Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
 
 ## Customize
 
-Open `nightcity24.theme.css` and edit the variables at the top. Common knobs:
+Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 4 replaces the system24 settings with these variables.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `--font` / `--code-font` | `'DM Mono'` | Set to `''` for Discord’s default font |
-| `--gap` | `16px` | Spacing between panels |
-| `--animations` | `on` | `off` to kill transitions |
-| `--panel-labels` | `on` | Wireframe labels on panels |
-| `--ascii-titles` | `on` | ASCII channel titles |
+| `--nc-font` | DM Mono and local fallbacks | UI and code font stack |
+| `--nc-gap` | `12px` | Panel spacing. Allow at least 10px for labels |
+| `--nc-labels` | `block` | Set to `none` to hide labels |
+| `--nc-line` | `#57530c` | Idle panel borders |
+| `--nc-link` | `#ff537c` | Links and unread channel names |
 
-Keep Night City as the only enabled theme after you edit. Changes in Quick CSS are unnecessary — bake it in the file.
+## Quick checks after editing
+
+- Hover several channels. The names and unread dots should stay in place.
+- Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
+- Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
+- With reduced motion enabled, the splash should show static, readable lettering.
 
 ## Feedback
 
@@ -164,7 +164,7 @@ Bugs, palette nits, Equibop weirdness, feature asks — drop them in Discord.
 <details>
 <summary><strong>Theme looks sluggish / Equibop stutters</strong></summary>
 
-Disable every other theme and snippet overlay. Night City already includes system24 + lock recolor. Stacking Midnight or Private Channel Recolor is the usual cause.
+Check for duplicate local and online copies. Compare the same channel with Night City enabled and disabled, leaving the same plugins running. If the slowdown only happens with Night City enabled, report the view and action that triggered it.
 
 </details>
 
@@ -185,14 +185,14 @@ The terminal `>_` icon is baked into this file. Confirm only Night City 24 is en
 <details>
 <summary><strong>Can I keep Midnight or Quick CSS overlays?</strong></summary>
 
-No. Bake fixes into `nightcity24.theme.css`. Extra sheets fight this theme and cost frames.
+Leave Midnight off. Quick CSS is optional. Disable overlapping snippets when troubleshooting.
 
 </details>
 
 ## Credits
 
 - **Original theme:** [refact0r](https://www.refact0r.dev/) — [system24](https://github.com/refact0r/system24)  
-  Night City is a cyberpunk flavor on system24’s layout, panel labels, and loader (`@import` of the official build CSS).
+  The panel labels, layout and ASCII loader draw on system24 and [Midnight](https://github.com/refact0r/midnight-discord). Version 4 uses its own stylesheet and references system24’s asciid font.
 - **Private channel locks:** adapted from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets)
 - **Remix / Night City styling:** [TinorNoah](https://github.com/TinorNoah)
 
