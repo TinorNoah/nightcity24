@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.4.0
- * @description Night City 24 • Yellow HUD for chat, Friends, profiles, settings and calls.
+ * @version 4.5.0
+ * @description Night City 24 • HUD menus, popups, expression picker and search.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -416,6 +416,7 @@
     /* Use short plates where tabs or call controls share the header. */
     .container_zrUwGA > .container_ybUK7Z .title_ybUK7Z,
     .breadcrumb_56C_TT[aria-current=page] .breadcrumbText_56C_TT,
+    .title_6bgemo, .inboxTitle_LSviKk, .totalResults_DAJqRF > :only-child:not(svg),
     .topControls_qOjco6 .title_ybUK7Z, .headerTitle_qOjco6 .headerText_qOjco6 {
         background: linear-gradient(117deg, var(--nc-yellow) calc(100% - 17px), transparent 0 calc(100% - 14px),
             var(--nc-yellow) 0 calc(100% - 10px), transparent 0);
@@ -433,6 +434,8 @@
     }
     .sectionTitle_wVFOQW h2, .nowPlayingColumn_zrUwGA h2,
     .nav_cR4ic2 .sectionLabel_cR4ic2 h3,
+    .groupLabel_M3qk4j, .header_hm_rAU, .groupHeader_lm2_KW,
+    .headerLabel_PqimkX, .headerLabel_kSdzCr,
     .outer_P1YEjQ:not(.custom-user-profile-theme) .header_NcvRRg :is(h2, h3) {
         color: var(--nc-signal) !important;
         font-family: var(--nc-display);
@@ -508,12 +511,6 @@
     .replyBar_rE8-46 { border-radius: 0; box-shadow: inset 3px 0 var(--nc-cyan); }
     .blockquoteDivider_ku1OHH { border-radius: 0; background-color: var(--nc-teal); }
 
-    /* Thin rails keep keyboard outlines and native hit areas intact. */
-    .menu_M3qk4j, .messagesPopoutWrap_6bgemo, .contentWrapper_58b0l2,
-    .autocomplete_CAMiwx, .autocomplete_rg6La1, .quickswitcher_a1DYes, .vc-cmdpal-root {
-        border-radius: 0;
-        box-shadow: 0 0 0 1px var(--nc-teal), 0 -2px var(--nc-cyan), 0 6px 0 #0009;
-    }
     .modal__F9ieB {
         --background-mod-normal: var(--nc-selected);
         --background-mod-strong: #183e39;
@@ -546,14 +543,14 @@
         color: var(--nc-cyan);
     }
     .side_6zZYhF .themed_6zZYhF.selected_6zZYhF, .topPill_6zZYhF .themed_6zZYhF.selected_6zZYhF,
-    .colorDefault_M3qk4j.focused_M3qk4j, .navButtonActive_58b0l2, .result_hm_rAU[aria-selected=true] {
+    .clickable_CAMiwx[aria-selected=true] > .base_CAMiwx,
+    .itemContainer_lm2_KW:is(:hover, [aria-selected=true]), .result_hm_rAU[aria-selected=true],
+    .colorDefault_M3qk4j.focused_M3qk4j:not(.colorDanger_M3qk4j, .disabled_M3qk4j) {
         border-radius: 0;
         background-color: var(--nc-selected);
         color: var(--nc-cyan);
         box-shadow: inset 3px 0 var(--nc-cyan);
     }
-    .searchResultsWrap_QHVbp3 { border-inline-start: 1px solid var(--nc-teal); }
-    .tooltipPrimary_3_v8qp { border-radius: 0; box-shadow: 0 0 0 1px var(--nc-line); }
 
     .botTagRegular_feVUtO, .botTagOP_feVUtO, .channel-badge:not([style]), .export-contacts-button {
         background-color: var(--nc-selected);
@@ -574,6 +571,108 @@
     }
     .export-contacts-button:hover { background-color: var(--nc-cyan); color: var(--nc-black); }
     .export-contacts-button:focus-visible { outline: 2px solid var(--nc-cyan); outline-offset: 2px; }
+}
+
+/* Frame the floating surfaces without changing their placement or hit areas. */
+#app-mount {
+    .menu_M3qk4j, .messagesPopoutWrap_6bgemo, .container_uTMZTY, .emojiPopout_Gl3WZ2,
+    .contentWrapper_dyDYQj, .contentWrapper_58b0l2, .container_cbVzxY, .autocomplete_CAMiwx,
+    .autocomplete_rg6La1, .quickswitcher_a1DYes, .vc-cmdpal-root, .container_dvN-MP {
+        border-radius: 0;
+        border-color: var(--nc-line);
+        box-shadow: 0 -3px var(--nc-yellow), 0 0 0 1px var(--nc-line), 0 6px 0 #0009;
+    }
+    .menu_M3qk4j, .container_cbVzxY, .quickswitcher_a1DYes, .contentWrapper_dyDYQj,
+    .header_6bgemo, .header_LSviKk, .searchHeader_DAJqRF {
+        background: var(--nc-panel) var(--nc-stripes) right 8px top / 36px 4px no-repeat;
+        border-bottom-color: var(--nc-line);
+    }
+    .headerTitle_dvN-MP {
+        color: var(--nc-yellow) !important;
+        font-family: var(--nc-display);
+        font-weight: 700;
+    }
+    .actionBar_dvN-MP { box-shadow: inset 0 1px var(--nc-line); }
+    .tabBar_LSviKk .tab_LSviKk[aria-selected=true] {
+        --selected-tab-item-color: var(--nc-cyan);
+        color: var(--nc-cyan);
+    }
+    .tooltipPrimary_3_v8qp {
+        border-radius: 0;
+        box-shadow: inset 3px 0 var(--nc-yellow), 0 0 0 1px var(--nc-line);
+    }
+
+    /* Destructive commands also carry Discord's default menu class. */
+    .item_M3qk4j { border-radius: 0; }
+    .separator_M3qk4j { border-color: var(--nc-line); }
+    .colorDefault_M3qk4j:not(.colorDanger_M3qk4j, .disabled_M3qk4j) {
+        .caret_M3qk4j, .shortcutContainer_M3qk4j { color: var(--nc-yellow); }
+        &.focused_M3qk4j .label_M3qk4j { color: var(--nc-cyan); }
+        .check_M3qk4j { color: var(--nc-black); fill: var(--nc-black); }
+    }
+    .colorDanger_M3qk4j {
+        --text-feedback-critical: var(--nc-signal);
+        .label_M3qk4j { color: var(--nc-signal); }
+        &.focused_M3qk4j {
+            background-color: #390813;
+            box-shadow: inset 3px 0 var(--nc-red);
+        }
+    }
+
+    /* Leave the virtual grid, resizer and search-mode layout to the picker. */
+    .tab_dyDYQj, .navButton_58b0l2 { transition: none; }
+    .tabActive_dyDYQj, .navButtonActive_58b0l2, .tileDefaultSelected_tDLLLe,
+    .categoryItemDefaultCategorySelected_ufks4w, .searchResultsWrap_QHVbp3 .activeButton_0MrDiE {
+        --icon-strong: var(--nc-black);
+        --interactive-text-active: var(--nc-black);
+        --text-default: var(--nc-black);
+        --text-strong: var(--nc-black);
+        background-color: var(--nc-yellow);
+        border-color: var(--nc-yellow);
+        border-radius: 0;
+        color: var(--nc-black);
+    }
+    .wrapper_6AvvhR { border-radius: 0; box-shadow: inset -1px 0 var(--nc-line); }
+    .emojiItemSelected_mq6_DG, .emojiItemSelected_6OcK5D, .itemInspected_QkVRhi {
+        background-color: var(--nc-selected);
+        border-radius: 0;
+        box-shadow: inset 0 0 0 1px var(--nc-cyan);
+    }
+    .inspector_VJxm5P, .inspector_1bDrGE {
+        --background-surface-highest: var(--nc-black);
+        box-shadow: inset 0 2px var(--nc-yellow);
+    }
+    .titlePrimary_VJxm5P, .titlePrimary_1bDrGE { color: var(--nc-yellow); }
+
+    .searchResultsWrap_QHVbp3 {
+        background-color: var(--nc-black);
+        border-inline-start: 1px solid var(--nc-line);
+    }
+    .totalResults_DAJqRF { min-width: 0; }
+    .totalResults_DAJqRF > :only-child:not(svg) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .channelNameText_3Zk3yP, .contentTitle_CAMiwx strong { color: var(--nc-yellow); }
+    .searchFilter_tknKcK, .filterPill_lm2_KW {
+        color: var(--nc-yellow);
+        background-color: #2c2804;
+    }
+    .searchAnswer_tknKcK, .answerPill_lm2_KW {
+        color: var(--nc-cyan);
+        background-color: var(--nc-selected);
+    }
+    .searchResult_N3Anbl, .messageGroupWrapper_6bgemo, .box_0JZW4Z {
+        background-color: var(--nc-panel);
+        border-radius: 0;
+        box-shadow: inset 3px 0 var(--nc-line);
+    }
+    .searchResult_N3Anbl:is(:hover, :focus-within), .messageGroupWrapper_6bgemo:is(:hover, :focus-within),
+    .box_0JZW4Z:is(:hover, :focus-within) {
+        box-shadow: inset 3px 0 var(--nc-cyan);
+    }
 }
 
 /* Profile artwork, display names and badges keep their own colors. */
