@@ -4,11 +4,11 @@
 
 # Night City 24
 
-**Wake the fuck up, samurai.** Black chrome TUI for Equibop / Equicord / Vencord.
+**Wake the fuck up, samurai.** A Cyberpunk 2077-inspired theme for Equibop / Equicord / Vencord.
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-4.2.1-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.3.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -65,7 +65,9 @@ flowchart LR
 
 ## Preview
 
-The splash preview shows version 4.1. The other screenshots show the earlier 3.x layout. Version 4 uses Discord’s native title bar and call controls.
+![Night City 24 chat preview with an angled yellow channel header and cyan date markers](screenshots/chat.png)
+
+This sample conversation uses the 4.3 stylesheet and fictional messages. The splash below shows version 4.1. The other screenshots show the earlier 3.x layout.
 
 <table>
   <tr>
@@ -97,11 +99,11 @@ Night City black, neon yellow, neon red, cyan. Red stays visible but does not ea
 | Swatch | Hex | Used for |
 | --- | --- | --- |
 | [![black](https://img.shields.io/badge/black-000000?style=flat-square&labelColor=000000&color=000000)](#palette) | `#000000` | Panels, backgrounds |
-| [![yellow](https://img.shields.io/badge/yellow-fcee0a?style=flat-square&labelColor=fcee0a&color=fcee0a)](#palette) | `#fcee0a` | Categories, idle chrome, friend / DM **names** |
+| [![yellow](https://img.shields.io/badge/yellow-fcee0a?style=flat-square&labelColor=fcee0a&color=fcee0a)](#palette) | `#fcee0a` | Channel header, chat labels, composer, categories and friend / DM **names** |
 | [![red](https://img.shields.io/badge/red-c5003c?style=flat-square&labelColor=c5003c&color=c5003c)](#palette) | `#c5003c` | Selection, unread indicators and message highlights. Links and unread names use a brighter red (`#ff537c`) for contrast |
 | [![cyan](https://img.shields.io/badge/cyan-55ead4?style=flat-square&labelColor=55ead4&color=55ead4)](#palette) | `#55ead4` | Icons, dates, active chrome |
 
-The theme requests **DM Mono** from Google Fonts and **asciid** from system24 for channel titles. Both fonts are optional. If either is unavailable, the theme uses a local monospace font. Panel labels (`nav`, `channels`, `friends`, `user`, …) sit on the wireframe borders.
+Panel labels use a local condensed font. The theme requests **DM Mono** from Google Fonts and **asciid** from system24 for large headings. Both fonts are optional. If either is unavailable, the theme uses a local monospace font. Panel labels (`nav`, `channels`, `friends`, `user`, …) sit on the wireframe borders.
 
 ## What's Inside
 
@@ -115,7 +117,7 @@ The theme requests **DM Mono** from Google Fonts and **asciid** from system24 fo
 | `06` | **Locks included** | Private-channel lock recolor from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets) is already in the file. |
 | `07` | **Native layouts** | Discord handles the title bar, Quick Switcher rows, Spotify controls and fullscreen video. |
 | `08` | **Chat performance** | A fixed cyan strip marks the current channel or DM. Red markers flag unread messages. Reactions use Discord’s color variables. |
-| `09` | **Controls and menus** | Cyan switches, sliders and keyboard highlights. Red slashes mark channel and Friends headers. |
+| `09` | **Controls and menus** | Cyan switches, sliders and keyboard highlights. The NC24 mark gives way to long channel topics. |
 | `10` | **Equicord plugins** | Long plugin names wrap. ChannelTabs stay still on hover, custom badge colors take priority and Command Palette opens without a full-window blur. |
 
 ## Compatibility
@@ -123,7 +125,7 @@ The theme requests **DM Mono** from Google Fonts and **asciid** from system24 fo
 | Client | Status |
 | --- | --- |
 | **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
-| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.2 |
+| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.3 |
 | BetterDiscord / others | Untested |
 
 Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
@@ -135,13 +137,14 @@ Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `--nc-font` | DM Mono and local fallbacks | UI and code font stack |
-| `--nc-gap` | `12px` | Panel spacing. Allow at least 10px for labels |
+| `--nc-gap` | `14px` | Panel spacing. Allow at least 10px for labels |
 | `--nc-labels` | `block` | Set to `none` to hide labels |
-| `--nc-line` | `#57530c` | Idle panel borders |
+| `--nc-line` | `#782735` | Sidebar borders and label backgrounds |
 | `--nc-link` | `#ff537c` | Links and unread channel names |
 
 ## Quick checks after editing
 
+- Narrow the window in a channel with a long topic. The NC24 mark should shrink while the search field stays accessible.
 - Hover several channels. The names and unread dots should stay in place.
 - Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
 - Join and leave voice with a long channel list. The last visible row and the unread button should stay near the bottom of the channels frame, above the voice controls.

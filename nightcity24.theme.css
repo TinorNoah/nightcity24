@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.2.1
- * @description Night City 24 • Terminal boot, cyan controls and voice panel spacing fix.
+ * @version 4.3.0
+ * @description Night City 24 • Yellow HUD, red frames and cyan controls.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -22,20 +22,22 @@
 
 :root {
     --nc-font: 'DM Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --nc-display: 'Avenir Next Condensed', 'Bahnschrift Condensed', 'Arial Narrow', var(--nc-font);
     --nc-black: #000;
-    --nc-panel: #0a0a0a;
-    --nc-raised: #141414;
+    --nc-panel: #10090c;
+    --nc-raised: #1c1015;
     --nc-yellow: #fcee0a;
     --nc-cyan: #55ead4;
     --nc-teal: #09645e;
     --nc-selected: #102723;
     --nc-red: #c5003c;
     --nc-link: #ff537c;
-    --nc-text: #b8c0e0;
-    --nc-muted: #929bb9;
-    --nc-line: #57530c;
+    --nc-text: #d3dbe3;
+    --nc-muted: #9ca9b8;
+    --nc-line: #782735;
+    --nc-signal: #ff4854;
     --nc-stripes: repeating-linear-gradient(115deg, var(--nc-red) 0 4px, transparent 4px 7px);
-    --nc-gap: 12px;
+    --nc-gap: 14px;
     --nc-labels: block;
 }
 
@@ -100,10 +102,10 @@
     --input-icon-default: var(--nc-cyan);
     --input-text-default: var(--nc-text);
     --input-placeholder-text-default: var(--nc-muted);
-    --border-muted: #fcee0a24;
-    --border-subtle: #fcee0a38;
+    --border-muted: #ff48542b;
+    --border-subtle: #ff485449;
     --border-normal: var(--nc-line);
-    --border-strong: #fcee0a80;
+    --border-strong: #ff485499;
     --border-focus: var(--nc-cyan);
     --focus-primary: var(--nc-cyan);
     --scrollbar-auto-track: var(--nc-black);
@@ -284,13 +286,16 @@
     .nowPlayingColumn_zrUwGA::after, .container_FrbQJp > .container_ybUK7Z::after {
         display: var(--nc-labels);
         position: absolute;
-        inset-block-start: -8px;
-        inset-inline-start: 7px;
+        inset-block-start: -9px;
+        inset-inline-start: -1px;
         z-index: 2;
-        padding-inline: 4px;
-        background: var(--nc-black);
+        padding-inline: 8px 19px;
+        background: linear-gradient(122deg, var(--nc-tab, var(--nc-line)) calc(100% - 14px), transparent 0 calc(100% - 11px),
+            var(--nc-tab, var(--nc-line)) 0 calc(100% - 8px), transparent 0);
         color: var(--nc-yellow);
-        font: 500 12px/14px var(--nc-font);
+        font: 700 12px/16px var(--nc-display);
+        text-transform: uppercase;
+        letter-spacing: .09em;
         pointer-events: none;
     }
 
@@ -332,12 +337,64 @@
         padding: 0;
         gap: 0;
     }
-    .title_z_gUBg { border: 0; }
-    .chat_z_gUBg > .subtitleContainer_z_gUBg::after { z-index: 101; }
-    .subtitleContainer_z_gUBg::after, .container_zrUwGA > .container_ybUK7Z::after {
-        padding-right: 29px;
-        background: var(--nc-stripes) right 4px center / 21px 8px no-repeat var(--nc-black);
+    .title_z_gUBg:not(.transparent_ybUK7Z) {
+        border: 0;
+        background-color: var(--nc-panel);
+        --icon-muted: var(--nc-yellow);
+        --icon-strong: var(--nc-cyan);
     }
+    /* Keep the toolbar and its search field outside the yellow title plate. */
+    .title_z_gUBg:not(.transparent_ybUK7Z) .children_ybUK7Z:not(.scrollable_ybUK7Z) {
+        --text-default: var(--nc-black);
+        --text-strong: var(--nc-black);
+        --text-link: #820628;
+        --text-muted: #393300;
+        --text-subtle: #393300;
+        --icon-muted: var(--nc-black);
+        --channel-icon: var(--nc-black);
+        --border-subtle: #0005;
+        background: var(--nc-yellow);
+        color: var(--nc-black);
+        padding-inline-start: 10px;
+
+        /* The mark shrinks before channel names, topics and controls. */
+        &::after {
+            position: static;
+            flex: 0 1000 154px;
+            margin-inline-start: auto;
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 20'%3E%3Cpath d='M0 6h23l7 7h10v1H29l-7-7H0zm8 4h13l7 7h10v1H27l-7-7H8zm24-8h13l-2 4h-7z'/%3E%3Cpath transform='translate(49 2) skewX(-16)' d='M0 16V0h5l6 8V0h4v16h-4L4 7v9zm17-3V4l4-4h12l-2 4h-8l-2 2v6h11l-2 4H20zM35 0h12l2 2v5l-3 3h-8v2h11l-2 4H33V9l3-3h8V4H33zm18 0h5l-3 8h5V2h4v6h3l-2 4h-1v4h-4v-4H49z'/%3E%3C/svg%3E")
+                    right 40px center / clamp(0px, 100% - 48px, 108px) auto no-repeat,
+                linear-gradient(117deg, transparent 35%, var(--nc-panel) 35% 42%, transparent 42% 50%,
+                    var(--nc-panel) 50% 57%, transparent 57% 65%, var(--nc-panel) 65%) right / 34px 100% no-repeat;
+            pointer-events: none;
+        }
+        .title_ybUK7Z {
+            color: var(--nc-black);
+            font: italic 800 18px/1.1 var(--nc-display);
+            letter-spacing: .025em;
+        }
+    }
+    .chat_z_gUBg > .subtitleContainer_z_gUBg::after { z-index: 101; }
+    .subtitleContainer_z_gUBg::after, .container_zrUwGA > .container_ybUK7Z::after,
+    .chatContent_z_gUBg::after, .channelTextArea_z_gUBg::after {
+        color: var(--nc-black);
+        --nc-tab: var(--nc-yellow);
+    }
+    .chatContent_z_gUBg, .channelTextArea_z_gUBg {
+        border-color: #8e8018;
+        background-image:
+            linear-gradient(135deg, transparent 50%, var(--nc-yellow) 50%),
+            repeating-linear-gradient(115deg, var(--nc-yellow) 0 4px, transparent 4px 7px);
+        background-size: 10px 10px, 33px 4px;
+        background-position: bottom right, top right 6px;
+        background-repeat: no-repeat;
+    }
+    .channelTextArea_z_gUBg {
+        border-inline-start: 4px solid var(--nc-yellow);
+        background-color: #171504;
+    }
+    .channelTextArea_z_gUBg:focus-within { border-inline-start-color: var(--nc-cyan); }
     .container_86es0b, .content_z_gUBg > .membersWrap_86es0b {
         position: relative;
         overflow: visible;
@@ -362,10 +419,17 @@
         font-family: var(--font-primary);
     }
 
+    .name_yOdhm_, .membersGroup_86es0b {
+        font-family: var(--nc-display);
+        font-weight: 700;
+        letter-spacing: .055em;
+    }
+    .membersGroup_86es0b { color: var(--nc-signal); }
+    .header_XH4OpX { border-bottom-color: var(--nc-signal); }
     .wrapperCommon_yOdhm_ :is(.name_yOdhm_, .icon_yOdhm_) { color: var(--nc-yellow); }
     /* Mark the current conversation without moving rows or covering the unread dot. */
     .modeSelected_TNyK-N .link_TNyK-N, .interactiveSelected_zln_tS {
-        background-color: #55ead416;
+        background: linear-gradient(115deg, var(--nc-selected) calc(100% - 10px), transparent 0);
         box-shadow: inset 3px 0 var(--nc-cyan);
     }
     .modeSelected_TNyK-N .name_TNyK-N { color: var(--nc-cyan); }
@@ -382,6 +446,11 @@
         :is(:hover, :focus-visible)& { background-color: var(--nc-red); }
     }
     .divider_4TfzT5 { --divider-color: var(--nc-red); }
+    .content_4TfzT5 {
+        border-radius: 0;
+        padding-inline: 10px;
+        box-shadow: inset 2px 0 currentColor, inset -2px 0 currentColor;
+    }
     .divider_4TfzT5:not(.isUnread_4TfzT5) .content_4TfzT5 { color: var(--nc-cyan); }
     .isUnread_4TfzT5 .content_4TfzT5 { color: var(--nc-link); }
     .privateChannels_u88IQl .name_TBNqol,
