@@ -8,7 +8,7 @@
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-4.3.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.4.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -119,13 +119,16 @@ Panel labels use a local condensed font. The theme requests **DM Mono** from Goo
 | `08` | **Chat performance** | A fixed cyan strip marks the current channel or DM. Red markers flag unread messages. Reactions use Discord’s color variables. |
 | `09` | **Controls and menus** | Cyan switches, sliders and keyboard highlights. The NC24 mark gives way to long channel topics. |
 | `10` | **Equicord plugins** | Long plugin names wrap. ChannelTabs stay still on hover, custom badge colors take priority and Command Palette opens without a full-window blur. |
+| `11` | **Friends and Settings** | Yellow page titles, red section headings and cyan selection bars. Friend statuses keep their own colors. |
+| `12` | **Profiles** | Yellow handles, red headings and dark activity cards on standard profiles. Custom profile colors, frames and banners keep their artwork. |
+| `13` | **Voice calls** | A static grid and red and yellow rings frame camera-off avatars. Custom tile backgrounds, live video and speaking indicators stay under Discord’s control. |
 
 ## Compatibility
 
 | Client | Status |
 | --- | --- |
 | **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
-| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.3 |
+| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.4 |
 | BetterDiscord / others | Untested |
 
 Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
@@ -148,6 +151,8 @@ Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 
 - Hover several channels. The names and unread dots should stay in place.
 - Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
 - Join and leave voice with a long channel list. The last visible row and the unread button should stay near the bottom of the channels frame, above the voice controls.
+- Compare a standard profile with a custom one in the DM sidebar and full view. Check the banner, handle, badges and activity tabs.
+- In a call, compare camera-off tiles with a live camera or stream. Check speaking indicators, then let the toolbar fade in fullscreen.
 - Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
 - Check on and off switches in Plugins and the sliders in Voice & Video. Long plugin names should wrap without covering the switch.
 - Open the emoji picker and navigate a context menu with the keyboard. Check the selected item and focus outline.

@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.3.0
- * @description Night City 24 • Yellow HUD, red frames and cyan controls.
+ * @version 4.4.0
+ * @description Night City 24 • Yellow HUD for chat, Friends, profiles, settings and calls.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -337,8 +337,8 @@
         padding: 0;
         gap: 0;
     }
-    .title_z_gUBg:not(.transparent_ybUK7Z) {
-        border: 0;
+    .title_z_gUBg:not(.transparent_ybUK7Z) { border: 0; }
+    .container_zrUwGA > .container_ybUK7Z, .title_z_gUBg:not(.transparent_ybUK7Z) {
         background-color: var(--nc-panel);
         --icon-muted: var(--nc-yellow);
         --icon-strong: var(--nc-cyan);
@@ -377,11 +377,12 @@
     }
     .chat_z_gUBg > .subtitleContainer_z_gUBg::after { z-index: 101; }
     .subtitleContainer_z_gUBg::after, .container_zrUwGA > .container_ybUK7Z::after,
+    .peopleColumn_zrUwGA::after, .nowPlayingColumn_zrUwGA::after,
     .chatContent_z_gUBg::after, .channelTextArea_z_gUBg::after {
         color: var(--nc-black);
         --nc-tab: var(--nc-yellow);
     }
-    .chatContent_z_gUBg, .channelTextArea_z_gUBg {
+    .peopleColumn_zrUwGA, .chatContent_z_gUBg, .channelTextArea_z_gUBg {
         border-color: #8e8018;
         background-image:
             linear-gradient(135deg, transparent 50%, var(--nc-yellow) 50%),
@@ -412,6 +413,34 @@
         overflow: visible;
     }
 
+    /* Use short plates where tabs or call controls share the header. */
+    .container_zrUwGA > .container_ybUK7Z .title_ybUK7Z,
+    .breadcrumb_56C_TT[aria-current=page] .breadcrumbText_56C_TT,
+    .topControls_qOjco6 .title_ybUK7Z, .headerTitle_qOjco6 .headerText_qOjco6 {
+        background: linear-gradient(117deg, var(--nc-yellow) calc(100% - 17px), transparent 0 calc(100% - 14px),
+            var(--nc-yellow) 0 calc(100% - 10px), transparent 0);
+        padding-inline: 9px 24px;
+        /* Discord sets breadcrumb colors inline. */
+        color: var(--nc-black) !important;
+        font: italic 800 18px/1.3 var(--nc-display);
+        letter-spacing: .025em;
+        text-shadow: none;
+    }
+    .peopleListItem_y75PxA { transition: none; }
+    .peopleListItem_y75PxA :is(.actionButton_5GqXgh, .actionButton_7GJfGX) {
+        border-radius: 0;
+        box-shadow: inset 0 0 0 1px var(--nc-teal);
+    }
+    .sectionTitle_wVFOQW h2, .nowPlayingColumn_zrUwGA h2,
+    .nav_cR4ic2 .sectionLabel_cR4ic2 h3,
+    .outer_P1YEjQ:not(.custom-user-profile-theme) .header_NcvRRg :is(h2, h3) {
+        color: var(--nc-signal) !important;
+        font-family: var(--nc-display);
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
     /* Keep the switcher's own single- and two-line result sizing. */
     .quickswitcher_a1DYes {
         --font-primary: 'gg sans', 'Noto Sans', sans-serif;
@@ -427,7 +456,9 @@
     .membersGroup_86es0b { color: var(--nc-signal); }
     .header_XH4OpX { border-bottom-color: var(--nc-signal); }
     .wrapperCommon_yOdhm_ :is(.name_yOdhm_, .icon_yOdhm_) { color: var(--nc-yellow); }
-    /* Mark the current conversation without moving rows or covering the unread dot. */
+    /* Highlight navigation and friends without moving rows or covering unread dots. */
+    .nav_cR4ic2 .item_xyJHva.active_xyJHva,
+    .peopleListItem_y75PxA:is(:hover, :focus-within, .active_y75PxA),
     .modeSelected_TNyK-N .link_TNyK-N, .interactiveSelected_zln_tS {
         background: linear-gradient(115deg, var(--nc-selected) calc(100% - 10px), transparent 0);
         box-shadow: inset 3px 0 var(--nc-cyan);
@@ -488,6 +519,32 @@
         --background-mod-strong: #183e39;
         --interactive-background-active: var(--nc-selected);
     }
+    .nav_cR4ic2 { box-shadow: inset -1px 0 var(--nc-line); }
+    .contentHeader_3Rvb29 {
+        border-bottom-color: var(--nc-line);
+        background: var(--nc-black) var(--nc-stripes) right 64px center / 42px 5px no-repeat;
+    }
+    .modal__F9ieB h2.heading-xl\/medium_RAOoio {
+        color: var(--nc-yellow) !important;
+        font-family: var(--nc-display);
+        font-weight: 700;
+        letter-spacing: .04em;
+    }
+    /* Legacy voice switches animate inline RGB values instead of using --switch-* tokens. */
+    .modal__F9ieB .switchIndicator_9AraPt[style*="rgb(88, 101, 242)"] {
+        background-color: var(--nc-teal) !important;
+        border-color: var(--nc-cyan) !important;
+    }
+    .modal__F9ieB .switchIndicator_9AraPt[style*="rgba(0, 0, 0, 0.12)"] {
+        background-color: var(--nc-raised) !important;
+        border-color: var(--nc-muted) !important;
+    }
+    .nav_cR4ic2 .active_xyJHva {
+        --text-strong: var(--nc-cyan);
+        --text-default: var(--nc-cyan);
+        --icon-strong: var(--nc-cyan);
+        color: var(--nc-cyan);
+    }
     .side_6zZYhF .themed_6zZYhF.selected_6zZYhF, .topPill_6zZYhF .themed_6zZYhF.selected_6zZYhF,
     .colorDefault_M3qk4j.focused_M3qk4j, .navButtonActive_58b0l2, .result_hm_rAU[aria-selected=true] {
         border-radius: 0;
@@ -517,6 +574,64 @@
     }
     .export-contacts-button:hover { background-color: var(--nc-cyan); color: var(--nc-black); }
     .export-contacts-button:focus-visible { outline: 2px solid var(--nc-cyan); outline-offset: 2px; }
+}
+
+/* Profile artwork, display names and badges keep their own colors. */
+#app-mount .outer_P1YEjQ:is(.user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar) {
+    &:not(.custom-profile-frame) {
+        box-shadow: 0 0 0 1px var(--nc-line), 0 -3px var(--nc-yellow), var(--shadow-high);
+    }
+    &:not(.custom-user-profile-theme) {
+        --user-profile-overlay-background: var(--nc-raised);
+        --user-profile-overlay-background-hover: var(--nc-selected);
+        .userTagUsername_C2XpHA {
+            color: var(--nc-yellow);
+            background: #2c2804;
+            box-shadow: 0 2px var(--nc-yellow);
+        }
+        .top_6zZYhF .selected_6zZYhF {
+            --selected-tab-item-color: var(--nc-cyan);
+            background: var(--nc-selected);
+        }
+    }
+}
+
+/* Paint only Discord's camera-off layer, never the video or speaking border. */
+#app-mount {
+    .background_SZIJT_:not(.user-profile-video-tile-background) {
+        &::before {
+            background:
+                linear-gradient(135deg, var(--nc-yellow) 13px, transparent 0),
+                linear-gradient(-45deg, var(--nc-yellow) 13px, transparent 0),
+                var(--nc-stripes) right 12px top 9px / 42px 5px no-repeat,
+                linear-gradient(#78273526 1px, transparent 1px) center / 32px 32px,
+                linear-gradient(90deg, #78273526 1px, transparent 1px) center / 32px 32px,
+                radial-gradient(ellipse at center, #271017, var(--nc-panel) 75%);
+            box-shadow: inset 0 0 0 1px var(--nc-line);
+        }
+        .avatarWrapper_SZIJT_ {
+            position: relative;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: -55%;
+                z-index: -1;
+                pointer-events: none;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23c5003c'%3E%3Ccircle r='58' stroke-width='2'/%3E%3Ccircle r='65' stroke-dasharray='1 5' stroke-width='4'/%3E%3Ccircle r='80' opacity='.45'/%3E%3Cpath d='M-93 0h22m142 0h22M0-93v22M0 71v22'/%3E%3Cpath d='M-76-25a80 80 0 0 1 51-51M76 25a80 80 0 0 1-51 51' stroke='%23fcee0a' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
+            }
+        }
+    }
+    .overlayTitle_7NOr2f {
+        background: var(--nc-black);
+        border-radius: 0;
+        box-shadow: inset 3px 0 var(--nc-yellow);
+    }
+    .container_9U6LUN {
+        box-shadow: inset 3px 0 var(--nc-yellow);
+        border-bottom-color: var(--nc-line);
+    }
+    .channel_9U6LUN { color: var(--nc-cyan) !important; }
 }
 
 /* Equicord */
@@ -550,7 +665,7 @@
     }
 
     .vc-plugins-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
-    .vc-addon-card, .vc-plugin-stats, .vc-plugins-info-card {
+    .itemCard_-7KzVR, .vc-addon-card, .vc-plugin-stats, .vc-plugins-info-card {
         border-radius: 0;
         transition: none;
         transform: none;
@@ -562,6 +677,7 @@
     .vc-addon-card:is(:hover, :focus-within), .vc-plugin-stats:hover, .vc-plugins-info-card:hover {
         box-shadow: inset 3px 0 var(--nc-cyan);
     }
+    .vc-plugin-stats .vc-text-xl, .vc-plugins-info-card .vc-text-semibold { color: var(--nc-yellow); }
     .vc-plugin-stats-card-divider { border-color: var(--nc-line); }
     .vc-addon-name-author { min-width: 0; }
     .vc-addon-title-container { height: auto; }
