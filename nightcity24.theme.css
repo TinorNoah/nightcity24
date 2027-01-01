@@ -1,8 +1,8 @@
 /**
  * @name Night City 24
  * @author TinorNoah
- * @version 4.2.0
- * @description Night City 24 • Terminal boot, cyan controls and red unread markers.
+ * @version 4.2.1
+ * @description Night City 24 • Terminal boot, cyan controls and voice panel spacing fix.
  * @source https://github.com/TinorNoah/nightcity24
  * @website https://github.com/TinorNoah/nightcity24
  * @authorLink https://github.com/TinorNoah/nightcity24
@@ -316,6 +316,8 @@
     .sidebar_pog62O:is([data-collapsed=true], .channelListHidden_pog62O) .guilds_pog62O {
         margin-bottom: 0;
     }
+    /* The sidebar frame already reserves the full voice and user panel height. */
+    .container_H5ozaj, .privateChannels_u88IQl { --custom-app-panels-height: 0px; }
     .scroller_Bce46W { margin-bottom: 0; }
     .scroller_5dqHTG { padding-top: 10px; }
 

@@ -8,7 +8,7 @@
 
 One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
 
-[![version](https://img.shields.io/badge/version-4.2.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
+[![version](https://img.shields.io/badge/version-4.2.1-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
@@ -144,6 +144,7 @@ Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 
 
 - Hover several channels. The names and unread dots should stay in place.
 - Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
+- Join and leave voice with a long channel list. The last visible row and the unread button should stay near the bottom of the channels frame, above the voice controls.
 - Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
 - Check on and off switches in Plugins and the sliders in Voice & Video. Long plugin names should wrap without covering the switch.
 - Open the emoji picker and navigate a context menu with the keyboard. Check the selected item and focus outline.
