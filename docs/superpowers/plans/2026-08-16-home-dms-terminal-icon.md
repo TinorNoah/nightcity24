@@ -1,5 +1,7 @@
 # Home/DMs Terminal Icon Implementation Plan
 
+> **Historical design document.** This describes the original system24-based implementation. Version 4 ships the Home icon directly in the [standalone stylesheet](../../../nightcity24.theme.css). See the [current setup guide](../../../README.md#install) and [test checklist](../../testing.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Show a cyberpunk terminal (`>_`) glyph on Discord’s Home/DMs button via CSS mask.

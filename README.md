@@ -1,54 +1,40 @@
 <div align="center">
 
-<img src="screenshots/splash.png" alt="Night City 24 splash — NIGHT CITY 24, NETWATCH incoming, Wake the fuck up, samurai" width="920">
+<img src="screenshots/splash.png" width="920" alt="Night City 24 loading screen with slanted yellow lettering and a cyan scan line">
 
 # Night City 24
 
-**Wake the fuck up, samurai.** A Cyberpunk 2077-inspired theme for Equibop / Equicord / Vencord.
-
-One CSS file. Paste a link or drop it in Themes. No scripts, no builds, no extra packages.
+A Cyberpunk 2077-inspired Discord theme for Equibop, Equicord and Vencord.
 
 [![version](https://img.shields.io/badge/version-4.5.0-c5003c?style=flat-square&labelColor=000000)](https://github.com/TinorNoah/nightcity24/blob/main/nightcity24.theme.css)
 [![Equibop](https://img.shields.io/badge/Equibop-55ead4?style=flat-square&labelColor=000000)](https://github.com/Equicord/Equibop)
 [![Equicord](https://img.shields.io/badge/Equicord-fcee0a?style=flat-square&labelColor=000000&color=fcee0a)](https://equicord.org/)
 [![Vencord](https://img.shields.io/badge/Vencord-c5003c?style=flat-square&labelColor=000000)](https://vencord.dev/)
-[![stars](https://img.shields.io/github/stars/TinorNoah/nightcity24?style=flat-square&color=fcee0a&labelColor=000000)](https://github.com/TinorNoah/nightcity24/stargazers)
-[![last commit](https://img.shields.io/github/last-commit/TinorNoah/nightcity24?style=flat-square&color=55ead4&labelColor=000000)](https://github.com/TinorNoah/nightcity24/commits/main)
-[![Discord](https://img.shields.io/badge/Discord-feedback-5865F2?style=flat-square&labelColor=000000&logo=discord&logoColor=55ead4)](https://discord.gg/ukdfjvYsKa)
 
-[Preview](#preview) · [Install](#install) · [Palette](#palette) · [Features](#whats-inside) · [Feedback](#feedback) · [FAQ](#faq) · [Credits](#credits)
+[Install](#install) · [Preview](#preview) · [Customize](#customize) · [FAQ](#faq) · [Report a bug](#feedback)
 
 </div>
 
-> [!IMPORTANT]
-> Enable **one copy** of Night City 24. When switching from the online theme to a local file, turn off the URL first. Version 4 includes its own panel styles and lock colors. Leave Midnight, system24 and Private Channel Recolor disabled.
+![Night City 24 chat with a yellow channel header, cyan date divider and two search results for gate](screenshots/chat.png)
+
+*Chat and search preview rendered with the 4.5.0 stylesheet and fictional messages.*
 
 ## Install
 
-For automatic updates from `main`, paste this URL into Settings → Themes → Online Themes, then enable **Night City 24**.
+For automatic updates, paste this URL into **Settings → Themes → Online Themes** and enable **Night City 24**.
 
 ```text
 https://raw.githubusercontent.com/TinorNoah/nightcity24/main/nightcity24.theme.css
 ```
 
-<p align="center">
-  <a href="https://raw.githubusercontent.com/TinorNoah/nightcity24/main/nightcity24.theme.css"><img src="https://img.shields.io/badge/Download-nightcity24.theme.css-fcee0a?style=for-the-badge&labelColor=000000&logo=css3&logoColor=55ead4" alt="Download nightcity24.theme.css"></a>
-  <a href="https://discord.gg/ukdfjvYsKa"><img src="https://img.shields.io/badge/Discord-leave_feedback-5865F2?style=for-the-badge&labelColor=000000&logo=discord&logoColor=55ead4" alt="Leave feedback on Discord"></a>
-  <a href="https://github.com/TinorNoah/nightcity24/stargazers"><img src="https://img.shields.io/badge/Star-this_repo-c5003c?style=for-the-badge&labelColor=000000" alt="Star this repo"></a>
-</p>
-
-```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#000000','primaryTextColor':'#fcee0a','primaryBorderColor':'#55ead4','lineColor':'#55ead4','secondaryColor':'#111111','tertiaryColor':'#000000','fontFamily':'monospace'}}}%%
-flowchart LR
-  A["Copy the URL"] --> B["Paste in Online Themes"]
-  B --> C["Enable Night City 24 only"]
-```
+> [!IMPORTANT]
+> Enable only one copy. Turn off any local copy before enabling the URL. Night City 24 includes its own panel layout, terminal Home icon and private channel colors. Leave system24, Midnight and Private Channel Recolor disabled.
 
 <details>
-<summary><strong>Install from a local file</strong> — macOS / Windows / Linux paths</summary>
+<summary><strong>Install a local copy for offline use or customization</strong></summary>
 
-1. Download [`nightcity24.theme.css`](nightcity24.theme.css) from the branch you want to use.
-2. Drop it in your themes folder:
+1. [Download the stylesheet](https://raw.githubusercontent.com/TinorNoah/nightcity24/main/nightcity24.theme.css) and save it as `nightcity24.theme.css`.
+2. Put it in your client's themes folder. Equibop uses the following locations.
 
 | OS | Path |
 | --- | --- |
@@ -56,183 +42,105 @@ flowchart LR
 | Windows | `%APPDATA%\equibop\themes` |
 | Linux | `~/.config/equibop/themes` |
 
-3. In Themes, choose **Load missing Themes** if needed and enable the local **Night City 24**. Replace the file to update it.
+3. Disable the online copy. In **Themes**, choose **Load missing Themes** if needed, then enable the local copy.
 
-> [!TIP]
-> If GitHub rate-limits the raw URL (theme fails to load, 429), use the local file. The local file works offline with fallback fonts.
+Local copies stay on the version you saved. Back up your edits before replacing the file.
 
 </details>
 
 ## Preview
 
-![Night City 24 chat preview with an angled yellow channel header and cyan date markers](screenshots/chat.png)
+### Equibop on macOS
 
-This sample conversation uses the 4.3 stylesheet and fictional messages. The splash below shows version 4.1. The other screenshots show the earlier 3.x layout.
+These screenshots show version 4.5.0 on a demo account. Select an image to see it at full size.
+
+![Friends navigation with the terminal Home icon, yellow panel labels and Active Now sidebar](screenshots/home.png)
+
+| Voice & Video | Equicord plugins |
+| --- | --- |
+| [![Voice settings with cyan sliders and a yellow Mic Test button](screenshots/settings.png)](screenshots/settings.png) | [![Plugin manager with yellow counts, red card borders and cyan switches](screenshots/plugins.png)](screenshots/plugins.png) |
+
+<table>
+  <tr><th width="32%">Right-click menu</th><th width="68%">Quick Switcher</th></tr>
+  <tr>
+    <td><a href="screenshots/menu.png"><img src="screenshots/menu.png" alt="Settings menu with cyan keyboard focus, yellow submenu arrows and red Log Out"></a></td>
+    <td><a href="screenshots/quick.png"><img src="screenshots/quick.png" alt="Quick Switcher with the search field and keyboard shortcuts"></a></td>
+  </tr>
+</table>
+
+### Voice and emoji examples
+
+The voice tiles, emoji picker and loading screen above the title are sample layouts rendered with the same stylesheet. The initials and emoji selection are fictional.
+
+![Camera-off voice tiles with red grids and yellow arcs around two sample avatars](screenshots/voice.png)
 
 <table>
   <tr>
-    <td width="50%">
-      <img src="screenshots/home.png" alt="Friends home — black chrome panels, yellow labels, cyan borders" />
-      <p align="center"><sub><code>home</code> · Friends / DMs</sub></p>
-    </td>
-    <td width="50%">
-      <img src="screenshots/settings.png" alt="Voice and Video settings in Night City 24" />
-      <p align="center"><sub><code>settings</code> · Voice &amp; Video</sub></p>
-    </td>
-  </tr>
-  <tr>
+    <td width="54%"><a href="screenshots/emoji.png"><img src="screenshots/emoji.png" alt="Emoji picker with a yellow active tab, red headings and a cyan selection outline"></a></td>
     <td>
-      <img src="screenshots/login.png" alt="Add Account login modal in Night City 24" />
-      <p align="center"><sub><code>login</code> · Add Account</sub></p>
-    </td>
-    <td>
-      <img src="screenshots/splash.png" alt="Night City 24 custom splash screen" />
-      <p align="center"><sub><code>splash</code> · NIGHT CITY 24 loader</sub></p>
+      <strong>Emoji and stickers</strong>
+      <p>Yellow marks the current tab and category. A cyan outline follows the selected emoji.</p>
+      <strong>Voice calls</strong>
+      <p>The grid sits behind camera-off avatars. Live video, screen shares, custom tile backgrounds and speaking indicators keep their own layers.</p>
+      <strong>Profiles</strong>
+      <p>Standard profiles use yellow handles and red section titles. Custom colors, banners and frames keep their artwork.</p>
     </td>
   </tr>
 </table>
 
-## Palette
-
-Night City black, neon yellow, neon red, cyan. Red stays visible but does not eat the whole UI.
-
-| Swatch | Hex | Used for |
-| --- | --- | --- |
-| [![black](https://img.shields.io/badge/black-000000?style=flat-square&labelColor=000000&color=000000)](#palette) | `#000000` | Panels, backgrounds |
-| [![yellow](https://img.shields.io/badge/yellow-fcee0a?style=flat-square&labelColor=fcee0a&color=fcee0a)](#palette) | `#fcee0a` | Channel header, chat labels, composer, categories and friend / DM **names** |
-| [![red](https://img.shields.io/badge/red-c5003c?style=flat-square&labelColor=c5003c&color=c5003c)](#palette) | `#c5003c` | Selection, unread indicators and message highlights. Links and unread names use a brighter red (`#ff537c`) for contrast |
-| [![cyan](https://img.shields.io/badge/cyan-55ead4?style=flat-square&labelColor=55ead4&color=55ead4)](#palette) | `#55ead4` | Icons, dates, active chrome |
-
-Panel labels use a local condensed font. The theme requests **DM Mono** from Google Fonts and **asciid** from system24 for large headings. Both fonts are optional. If either is unavailable, the theme uses a local monospace font. Panel labels (`nav`, `channels`, `friends`, `user`, …) sit on the wireframe borders.
-
-## What's Inside
-
-| | | |
-| :---: | --- | --- |
-| `01` | **One file** | `nightcity24.theme.css` — install via link or drop-in. No scripts, no build step, no npm. |
-| `02` | **Standalone CSS** | Terminal panels, labels and ASCII titles with no imported stylesheets. |
-| `03` | **Night City paint** | Black chrome, yellow idle, red signal, cyan active. Yellow friend and DM names. Discord’s custom name styles can override the color. |
-| `04` | **Custom splash** | Slanted **NIGHT CITY 24** lettering with an animated scan line. Reduced motion keeps the line still. |
-| `05` | **Terminal home** | Baked `>_` glyph on Home / DMs. No extra icon CDNs. |
-| `06` | **Locks included** | Private-channel lock recolor from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets) is already in the file. |
-| `07` | **Native layouts** | Discord handles the title bar, Quick Switcher rows, Spotify controls and fullscreen video. |
-| `08` | **Chat performance** | A fixed cyan strip marks the current channel or DM. Red markers flag unread messages. Reactions use Discord’s color variables. |
-| `09` | **Controls and menus** | Cyan switches, sliders and keyboard highlights. The NC24 mark gives way to long channel topics. |
-| `10` | **Equicord plugins** | Long plugin names wrap. ChannelTabs stay still on hover, custom badge colors take priority and Command Palette opens without a full-window blur. |
-| `11` | **Friends and Settings** | Yellow page titles, red section headings and cyan selection bars. Friend statuses keep their own colors. |
-| `12` | **Profiles** | Yellow handles, red headings and dark activity cards on standard profiles. Custom profile colors, frames and banners keep their artwork. |
-| `13` | **Voice calls** | A static grid and red and yellow rings frame camera-off avatars. Custom tile backgrounds, live video and speaking indicators stay under Discord’s control. |
-| `14` | **Menus and popups** | Yellow top edges and red frames on menus, dialogs, Inbox, pins and Quick Switcher. Keyboard focus is cyan. Discord’s danger actions stay red. |
-| `15` | **Expression picker** | Yellow active tabs and categories, red section labels and a cyan outline around the selected emoji. |
-| `16` | **Search** | A yellow result count and page number, red result borders and cyan focus highlights. |
-
-## Compatibility
-
-| Client | Status |
-| --- | --- |
-| **Equibop** | Checked on macOS with Equicord, BetterFolders and ChannelTabs |
-| **Equicord / Vencord on Discord** | Uses the same Discord styles. Separate installs and Windows are untested for 4.5 |
-| BetterDiscord / others | Untested |
-
-Discord sometimes renames the CSS classes for individual panels. If a label disappears after an update, include the affected panel and your Discord build in a bug report. The color palette works independently of those classes.
-
 ## Customize
 
-Edit the first `:root` block in your **local** `nightcity24.theme.css`. Version 4 replaces the system24 settings with these variables.
+Edit the first `:root` block in your [local stylesheet](nightcity24.theme.css). For example, set `--nc-labels` to `none` to hide the small panel labels while keeping the frames.
 
-| Variable | Default | What it does |
+| Variable | Default | Controls |
 | --- | --- | --- |
-| `--nc-font` | DM Mono and local fallbacks | UI and code font stack |
-| `--nc-gap` | `14px` | Panel spacing. Allow at least 10px for labels |
-| `--nc-labels` | `block` | Set to `none` to hide labels |
-| `--nc-line` | `#782735` | Sidebar borders and label backgrounds |
+| `--nc-gap` | `14px` | Panel spacing. Allow at least 10px with labels enabled. |
+| `--nc-labels` | `block` | Panel labels such as NAV, CHAT and INPUT |
+| `--nc-font` | DM Mono with local fallbacks | Interface and code text |
+| `--nc-display` | Local condensed fonts | Headings and panel labels |
+
+### Palette
+
+| Variable | Default | Where it appears |
+| --- | --- | --- |
+| `--nc-black` | `#000` | Main backgrounds |
+| `--nc-yellow` | `#fcee0a` | Channel headers, active picker tabs and friend names |
+| `--nc-cyan` | `#55ead4` | Keyboard focus, icons, active channels and dates |
+| `--nc-red` | `#c5003c` | Unread indicators, selection and striped accents |
+| `--nc-signal` | `#ff4854` | Section headings and destructive menu commands |
 | `--nc-link` | `#ff537c` | Links and unread channel names |
+| `--nc-line` | `#782735` | Panel and menu borders |
 
-## Quick checks after editing
-
-- Narrow the window in a channel with a long topic. The NC24 mark should shrink while the search field stays accessible.
-- Hover several channels. The names and unread dots should stay in place.
-- Switch between a busy channel and Friends. Scroll back through older messages, then return to the latest message. The input and member list should remain usable.
-- Join and leave voice with a long channel list. The last visible row and the unread button should stay near the bottom of the channels frame, above the voice controls.
-- Compare a standard profile with a custom one in the DM sidebar and full view. Check the banner, handle, badges and activity tabs.
-- In a call, compare camera-off tiles with a live camera or stream. Check speaking indicators, then let the toolbar fade in fullscreen.
-- Check the Friends and user labels and the Add Friend button. Open Quick Switcher with Ctrl+K or Cmd+K and check long results.
-- Open a context menu and use the arrow keys to check normal, disabled and destructive actions. Press Escape to dismiss it.
-- Search for an emoji and switch tabs. Check the category list, preview and selected item. Open Inbox and Pins to check their titles.
-- Search a conversation. Check Filters, Sort, long result counts and pagination at a narrow window width.
-- Check on and off switches in Plugins and the sliders in Voice & Video. Long plugin names should wrap without covering the switch.
-- Open the emoji picker and navigate a context menu with the keyboard. Check the selected item and focus outline.
-- Quit and reopen Equibop. Check for yellow NIGHT CITY lettering, a cyan 24 and a moving line. With reduced motion enabled, the line should stay still.
-
-## Feedback
-
-Bugs, palette nits, Equibop weirdness, feature asks — drop them in Discord.
-
-<p align="center">
-  <a href="https://discord.gg/ukdfjvYsKa"><img src="https://img.shields.io/badge/NETWATCH_//_JOIN-discord.gg%2FukdfjvYsKa-55ead4?style=for-the-badge&labelColor=000000&logo=discord&logoColor=fcee0a" alt="Join Discord — https://discord.gg/ukdfjvYsKa"></a>
-</p>
-
-<div align="center">
-
-`https://discord.gg/ukdfjvYsKa`
-
-</div>
+Some artwork uses fixed colors. The theme requests **DM Mono** from Google Fonts and **asciid** from system24. Both fonts are optional. The CSS works with local fallbacks and requires no scripts or build step.
 
 ## FAQ
 
-<details>
-<summary><strong>Theme looks sluggish / Equibop stutters</strong></summary>
+**How do I know the update loaded?**
 
-Check for duplicate local and online copies. Compare the same channel with Night City enabled and disabled, leaving the same plugins running. If the slowdown only happens with Night City enabled, report the view and action that triggered it.
+The 4.5.0 theme card reads “Night City 24 • HUD menus, popups, expression picker and search.” If an older version is showing, check for duplicate copies and allow a few minutes for GitHub's cache to refresh. Fully quit and reopen the client when convenient. If GitHub returns HTTP 429, use the local installation above.
 
-</details>
+**Why do I still see system24 at startup?**
 
-<details>
-<summary><strong>Why does startup still show system24?</strong></summary>
+Check that only Night City 24 is enabled. The theme changes Discord’s connection screen after the client loads the stylesheet. Equibop’s initial launch window is separate. Reduced motion keeps the scan line still.
 
-Keep only one copy enabled. The 4.1 theme description starts with “Night City 24 • Animated terminal boot”. If you see the old description, allow a few minutes for the GitHub cache to refresh and fully quit and reopen Equibop. The theme changes Discord’s connection screen. Equibop’s own initial loading window is separate.
+**What if scrolling or channel switching feels slow?**
 
-</details>
+Disable duplicate themes and overlapping Quick CSS snippets. Compare the same channel with Night City enabled and disabled while keeping plugins unchanged. If the slowdown follows the theme, include the view and action in your report.
 
-<details>
-<summary><strong>Online theme link fails to load</strong></summary>
+**Which clients have been tested?**
 
-GitHub sometimes 429s the raw URL. Download the CSS and use **Install from a local file** instead.
+Version 4.5.0 was checked in Equibop on macOS with Equicord. Standalone Equicord and Vencord installs, Windows, Linux and BetterDiscord are unverified. Discord updates can rename individual panel styles even when the palette still works.
 
-</details>
+## Feedback
 
-<details>
-<summary><strong>Home / DMs is still the Discord logo</strong></summary>
+[Open a GitHub issue](https://github.com/TinorNoah/nightcity24/issues/new) or [join the Discord](https://discord.gg/ukdfjvYsKa). Include your client, operating system, Discord build, theme version and steps to reproduce the issue. Hide private messages, account details and invites in any screenshots.
 
-The terminal `>_` icon is baked into this file. Confirm only Night City 24 is enabled, then fully restart Equibop.
-
-</details>
-
-<details>
-<summary><strong>Can I keep Midnight or Quick CSS overlays?</strong></summary>
-
-Leave Midnight off. Quick CSS is optional. Disable overlapping snippets when troubleshooting.
-
-</details>
+Editing the stylesheet? See the [manual test checklist](docs/testing.md).
 
 ## Credits
 
-- **Original theme:** [refact0r](https://www.refact0r.dev/) — [system24](https://github.com/refact0r/system24)  
-  The panel labels, layout and ASCII loader draw on system24 and [Midnight](https://github.com/refact0r/midnight-discord). Version 4 uses its own stylesheet and references system24’s asciid font.
-- **Private channel locks:** adapted from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets)
-- **Remix / Night City styling:** [TinorNoah](https://github.com/TinorNoah)
+- [TinorNoah](https://github.com/TinorNoah) maintains Night City 24.
+- [refact0r’s system24](https://github.com/refact0r/system24) and [Midnight](https://github.com/refact0r/midnight-discord) inspired the panel layout, labels and ASCII loader. Night City 24 has its own stylesheet and uses system24’s asciid font.
+- The private channel lock colors are adapted from [KrstlSkll69/vc-snippets](https://github.com/KrstlSkll69/vc-snippets).
 
-Repo: [TinorNoah/nightcity24](https://github.com/TinorNoah/nightcity24)
-
----
-
-<div align="center">
-
-`NETWATCH // OUT`
-
-**Star the repo if Night City lives on your client.**  
-**[Leave feedback on Discord](https://discord.gg/ukdfjvYsKa)** if something breaks or glows wrong.
-
-[↑ back to top](#night-city-24)
-
-</div>
+[Back to top](#night-city-24)

@@ -1,5 +1,7 @@
 # Home / DMs terminal icon
 
+> **Historical design document.** This describes the original system24-based implementation. Version 4 ships the Home icon directly in the [standalone stylesheet](../../../nightcity24.theme.css). See the [current setup guide](../../../README.md#install) and [test checklist](../../testing.md).
+
 ## Goal
 
 Replace the Discord Home / DMs button glyph with a cyberpunk **terminal** icon (`>_` style), scoped to that button only.
